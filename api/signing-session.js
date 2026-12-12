@@ -1,3 +1,4 @@
+import {publicProposalState} from '../lib/proposal-requests.js';
 import {publicSession,customerProject} from '../lib/customer-project.js';
 import {buildPdf} from '../lib/document-pdf.js';
 import {customerPaymentStatus} from '../lib/customer-payment-status.js';
@@ -8,4 +9,4 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  if(s.signed_at&&!s.signed_pdf)return res.status(404).json({error:'No preserved signed PDF available'});
  const pdf=s.signed_at?Buffer.from(s.signed_pdf,'base64'):await buildPdf(s.snapshot,undefined);
  res.setHeader('Content-Type','application/pdf');res.setHeader('Content-Disposition','attachment; filename="A1-Proposal.pdf"');return res.status(200).send(pdf);
-}return res.status(200).json({...publicSession(s),current_payment:await customerPaymentStatus(s),project:await customerProject(s)});}catch(e){return error(res,e);}}
+}return res.status(200).json({...publicSession(s),current_payment:await customerPaymentStatus(s),project:await customerProject(s),proposal:await publicProposalState(s)});}catch(e){return error(res,e);}}
