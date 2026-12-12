@@ -12,6 +12,7 @@ await db.exec(await fs.readFile(new URL('./legacy-lead-conversion.sql',import.me
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260910232443_job_archive_owner_resolution.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911022416_reliable_quotes_and_scheduling.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911044830_field_tools.sql',import.meta.url),'utf8'));
+await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212034751_fieldops_estimate_photos.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911052145_twilio_inbound.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260919191145_customer_sms_inbox.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911070908_square_payments.sql',import.meta.url),'utf8'));
