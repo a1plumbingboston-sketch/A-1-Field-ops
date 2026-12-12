@@ -1,7 +1,60 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>A-1 Customer Document</title><link rel="stylesheet" href="document-system.css"><style>@font-face{font-family:A1Signature;src:url(signature-font.ttf) format("truetype");font-weight:400 700;font-display:block}body{margin:0;background:#eee;font-family:Arial,sans-serif}.wrap{max-width:850px;padding:16px;margin:auto}.status{padding:16px;background:white}.current-payment{margin-bottom:16px;background:#f7f3e9;border:1px solid #d8d0c2;border-radius:14px;color:#18394b}.current-payment h2{font-size:18px;margin:0 0 8px}.current-payment-amount{font-size:30px}.current-payment small{display:block;line-height:1.5;color:#586873}button{font:inherit}button:disabled{opacity:.6}@media(max-width:600px){.wrap{padding:0}}</style></head><body><main class="wrap" id="app"><p class="status">Loading document…</p></main><script src="document-system.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>A-1 Customer Document</title><link rel="stylesheet" href="document-system.css"><style>@font-face{font-family:A1Signature;src:url(signature-font.ttf) format("truetype");font-weight:400 700;font-display:block}body{margin:0;background:#eee;font-family:Arial,sans-serif}.wrap{max-width:850px;padding:16px;margin:auto}.status{padding:16px;background:white}.current-payment{margin-bottom:16px;background:#f7f3e9;border:1px solid #d8d0c2;border-radius:14px;color:#18394b}.current-payment h2{font-size:18px;margin:0 0 8px}.current-payment-amount{font-size:30px}.current-payment small{display:block;line-height:1.5;color:#586873}button{font:inherit}button:disabled{opacity:.6}@media(max-width:600px){.wrap{padding:0}}
+/* Estimate portal: presentation only; the preserved agreement remains authoritative. */
+.proposal-hero{margin:0 0 16px;padding:clamp(20px,5vw,40px);background:#242321;color:#faf7f0;border-radius:18px;font-family:Arial,sans-serif;overflow-wrap:anywhere}
+.proposal-brand{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #54514d}
+.proposal-brand img{width:76px;max-height:64px;object-fit:contain;background:#fff;border-radius:8px;padding:5px}
+.proposal-brand b{display:block;font-size:14px;letter-spacing:.03em}
+.proposal-brand small,.proposal-kicker,.proposal-meta dt{color:#d1c9bc;font-size:12px;letter-spacing:.06em}
+.proposal-kicker{margin:24px 0 8px;text-transform:uppercase}
+.proposal-hero h1{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0 0 12px;color:#faf7f0}
+.proposal-hero p{line-height:1.55;margin:8px 0}
+.proposal-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0;padding:16px 0;border-block:1px solid #54514d}
+.proposal-meta dt{margin-bottom:6px}.proposal-meta dd{margin:0;font-size:16px;line-height:1.4}.proposal-meta .proposal-price{font-size:clamp(24px,5vw,34px);font-weight:700;font-variant-numeric:tabular-nums}
+.proposal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.proposal-actions a{display:inline-block;border-radius:8px;padding:12px 16px;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}
+.proposal-primary{color:#242321;background:#f3e6cf}.proposal-secondary{color:#faf7f0;border:1px solid #a59c90}
+.proposal-actions a:focus-visible{outline:3px solid #dfc28c;outline-offset:3px}
+.proposal-note{font-size:13px;color:#d1c9bc}
+#proposal-agreement{scroll-margin-top:12px}.proposal-hero[hidden]{display:none}
+@media(max-width:600px){.proposal-hero{border-radius:0;margin-bottom:12px}.proposal-meta{grid-template-columns:1fr}.proposal-actions a{flex:1 1 100%;text-align:center}}
+@media print{.proposal-hero{display:none!important}}
+</style></head><body><main class="wrap" id="app"><p class="status">Loading document…</p></main><script src="document-system.js"></script><script>
 const app=document.getElementById('app'),token=new URLSearchParams(location.search).get('token')||'',esc=A1Documents.esc;
 let session,canvas,ctx,drawing=false,hasInk=false,saving=false,activePointer=null;
-function render(){const s=session;document.title='A-1 '+A1Documents.labels[s.kind];const existing=document.getElementById('saved-style');if(existing)existing.remove();const style=document.createElement('style');style.id='saved-style';style.textContent=s.snapshot.css||'';document.head.append(style);app.innerHTML=s.snapshot.html;const locationBlock=app.querySelector('.cd-parties > div:nth-child(2)');const locationLines=locationBlock?Array.from(locationBlock.children).filter(el=>el.tagName==='DIV'):[];if(locationLines.length>1&&locationLines[0].textContent===String(s.snapshot.doc?.title||'Service work'))locationLines[0].remove();const notice=document.createElement('section');notice.className='status';notice.innerHTML=s.signed_at?'<b>Signed document saved</b><p>Download your permanent signed PDF below.</p>':'<b>Review your read-only document, then sign below</b><p>Prices, scope and terms cannot be edited here. Contact A-1 if corrections are needed. No Google Docs or PDF editor is required.</p><a href="#signature-slot" id="go-sign">Go to signature box</a>';app.prepend(notice);showCurrentPayment(s.current_payment);const slot=document.getElementById('signature-slot');if(!slot)throw new Error('Document signature area is missing');
+
+function proposalHero(s){
+ // Only use the saved estimate snapshot. No repricing, internal cost fields, or job photos.
+ if(s?.kind!=='estimate'||s.signed_at||!s.snapshot?.doc)return '';
+ const d=s.snapshot.doc,customer=s.snapshot.customer||{},job=s.snapshot.job||{};
+ const total=Number(d.total);
+ if(d.total==null||!Number.isFinite(total)||total<0)return '';
+ const title=esc(d.title||'Your plumbing and heating project');
+ const number=esc(d.estimate_number||String(d.id||'').slice(0,8)||'—');
+ const address=esc(job.address||[customer.address,customer.city,customer.state,customer.zip].filter(Boolean).join(', ')||'');
+ const validity=d.valid_until?esc(d.valid_until):'See the estimate below';
+ const name=esc(customer.name||'');
+ return '<section class="proposal-hero" aria-label="Your A-1 project proposal">'+
+ '<div class="proposal-brand"><img src="/a1-logo.png" alt=""><div><b>A-1 Plumbing &amp; Heating Co.</b><small>BUILT ON TRUST.</small></div></div>'+
+ '<p class="proposal-kicker">Personalized proposal · #'+number+'</p><h1>'+title+'</h1>'+
+ (name?'<p>Prepared for '+name+'</p>':'')+(address?'<p>'+address+'</p>':'')+
+ '<dl class="proposal-meta"><div><dt>Project investment</dt><dd class="proposal-price">'+esc(A1Documents.money(total))+'</dd></div><div><dt>Estimate valid through</dt><dd>'+validity+'</dd></div></dl>'+
+ '<p>Review the itemized scope, price, exclusions and service agreement below. If anything needs changing, contact A-1 before signing.</p>'+
+ '<div class="proposal-actions"><a class="proposal-primary" href="#proposal-agreement">Review scope &amp; agreement</a><a class="proposal-secondary" href="tel:3392244517">Questions or changes? Call A-1</a></div>'+
+ '<p class="proposal-note">No payment is collected on this page. Your signature is only recorded when you explicitly sign the agreement below.</p></section>';
+}
+function showProposalHero(s){
+ const markup=proposalHero(s);
+ if(!markup)return false;
+ const agreement=app.querySelector('.customer-document');
+ if(!agreement)return false;
+ agreement.id='proposal-agreement';
+ // Remove a duplicate top-level heading, but retain the original document heading for print.
+ const template=document.createElement('template');template.innerHTML=markup;
+ app.prepend(template.content);
+ return true;
+}
+
+function render(){const s=session;document.title='A-1 '+A1Documents.labels[s.kind];const existing=document.getElementById('saved-style');if(existing)existing.remove();const style=document.createElement('style');style.id='saved-style';style.textContent=s.snapshot.css||'';document.head.append(style);app.innerHTML=s.snapshot.html;const locationBlock=app.querySelector('.cd-parties > div:nth-child(2)');const locationLines=locationBlock?Array.from(locationBlock.children).filter(el=>el.tagName==='DIV'):[];if(locationLines.length>1&&locationLines[0].textContent===String(s.snapshot.doc?.title||'Service work'))locationLines[0].remove();const notice=document.createElement('section');notice.className='status';notice.innerHTML=s.signed_at?'<b>Signed document saved</b><p>Download your permanent signed PDF below.</p>':'<b>Review your read-only document, then sign below</b><p>Prices, scope and terms cannot be edited here. Contact A-1 if corrections are needed. No Google Docs or PDF editor is required.</p><a href="#signature-slot" id="go-sign">Go to signature box</a>';if(!showProposalHero(s))app.prepend(notice);showCurrentPayment(s.current_payment);const slot=document.getElementById('signature-slot');if(!slot)throw new Error('Document signature area is missing');
  if(s.signed_at){slot.innerHTML=`<img class="cd-signature" alt="Customer signature" src="${esc(s.signature_data)}"><p><b>Signed by ${esc(s.customer_name)}</b> · ${esc(new Date(s.signed_at).toLocaleString())}</p>${s.exceptions?`<p>Completion exceptions: ${esc(s.exceptions)}</p>`:''}<p>This signed document is preserved. Later changes require a separate change order.</p><a class="cd-download" href="/api/signing-session?token=${encodeURIComponent(token)}&download=pdf">Download signed PDF</a>`;return;}
  slot.innerHTML=`<div class="cd-sign-controls"><p>Enter your full name. Review your signature below, then tap <b>Sign &amp; Accept</b> to adopt it as your electronic signature. Your signature will appear in this area on the saved PDF.</p><label for="name">Full name (required)</label><input id="name" autocomplete="name" required minlength="2" maxlength="120"><p>Your signature</p><canvas id="sig" width="900" height="350" role="img" aria-label="Preview of your typed signature" style="aspect-ratio:18/7;height:auto;min-height:140px;border:2px solid #c9202f;pointer-events:none"></canvas><button id="sign" type="button" class="primary">Sign &amp; Accept</button><div role="status" id="msg"></div></div>`;setupTypedSignature();if(location.hash==='#signature-slot')slot.scrollIntoView({block:'start'});}
 
