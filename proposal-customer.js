@@ -25,10 +25,11 @@
   make('h2',s.signed_at?'Your approved project plan':'Customize your project',section);
   if(p.duration)make('p','Estimated duration: '+p.duration,section);
   if(p.scheduleNote)make('p',p.scheduleNote,section);
+  const milestoneAmounts=[];
   if(p.milestones.length){
    make('h3','Proposed payment milestones',section);
-   for(const m of P.amounts(p,base)){const row=make('div',undefined,section);row.className='proposal-option-row';const left=make('div',undefined,row);make('strong',m.title+' · '+m.percent+'%',left);make('small',m.trigger,left);make('strong',P.money(m.amount),row);}
-   make('small','These amounts are based on the original quote. Payment is requested separately; no charge is made here.',section);
+   for(const m of P.amounts(p,base)){const row=make('div',undefined,section);row.className='proposal-option-row';const left=make('div',undefined,row);make('strong',m.title+' · '+m.percent+'%',left);make('small',m.trigger,left);milestoneAmounts.push(make('strong',P.money(m.amount),row));}
+   make('small','Amounts adjust to the selected options. Payment is requested separately; no charge is made here.',section);
   }
   if(s.signed_at){hero.after(section);return;}
   let selected=new Set(),busy=false,lastPayload='',lastId=null;
@@ -54,7 +55,7 @@
   const signLink=make('a','Review agreement and sign',section);signLink.href='#signature-slot';
   const latest=make('p','',section);latest.className='proposal-response-note';
   function sync(){
-   const result=P.selection(p,base,[...selected]);total.textContent=P.money(result.total);
+   const result=P.selection(p,base,[...selected]);total.textContent=P.money(result.total);P.amounts(p,result.total).forEach((m,i)=>{if(milestoneAmounts[i])milestoneAmounts[i].textContent=P.money(m.amount);});
    requestOptions.hidden=!p.options.length;requestOptions.disabled=busy||!selected.size;reset.hidden=!selected.size;reset.disabled=busy;
    approve.disabled=busy||selected.size>0;revision.disabled=busy||!message.value.trim();message.disabled=busy;
    for(const b of boxes)b.input.disabled=busy;
