@@ -18,6 +18,7 @@ await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212051500_f
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212051636_fieldops_private_room_model_data.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212051836_fieldops_atomic_proposal_option_revision.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212051859_fieldops_option_revision_expression_fix.sql',import.meta.url),'utf8'));
+await db.exec(await fs.readFile(new URL('../supabase/migrations/20261212052013_fieldops_option_revision_snapshot_compare.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911052145_twilio_inbound.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260919191145_customer_sms_inbox.sql',import.meta.url),'utf8'));
 await db.exec(await fs.readFile(new URL('../supabase/migrations/20260911070908_square_payments.sql',import.meta.url),'utf8'));
