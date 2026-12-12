@@ -60,7 +60,7 @@
 .visualizer-entry{background:#fff8ed;border:1px solid #d7c6ad;padding:16px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}.visualizer-entry h3{margin:0 0 4px}.visualizer-entry p{margin:0;color:#756b60;font-size:13px}.visualizer-entry button{flex-shrink:0}
 .visual-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual-photo{min-width:0;border:1px solid #ded6c9;background:#fffdf8;border-radius:12px;padding:12px;display:grid;gap:7px}.visual-photo h4{margin:0}.visual-photo p{margin:0;overflow-wrap:anywhere}.visual-photo img,.visual-upload-preview img{width:100%;max-height:340px;object-fit:contain;background:#eee6da;border-radius:8px}.visual-photo button{margin:0;min-height:40px}.visual-chip{font-size:12px;font-weight:700;color:#79563c}.visual-upload-preview{display:grid;gap:8px}.visual-gallery .visual-label{color:#75513c;font-size:12px}.visualizer-note{background:#f1e8da;border-radius:10px;padding:12px;font-size:13px}
 @media(max-width:600px){.visualizer-entry{align-items:stretch;flex-direction:column}.visual-gallery{grid-template-columns:1fr}}
-</style><script src="/photo-annotations.js"></script><script src="/room-layout.js"></script><script src="/proposal-portal.js"></script><script src="/proposal-office.js"></script><link rel="stylesheet" href="/proposal-presentation.css"><script src="/proposal-presentation.js"></script></head>
+</style><script src="/photo-annotations.js"></script><script src="/room-layout.js"></script><script src="/proposal-portal.js"></script><script src="/proposal-office.js"></script><link rel="stylesheet" href="/proposal-presentation.css"><script src="/proposal-presentation.js"></script><script src="/contact-import.js"></script><style>#contactImport[hidden],#contactImport [hidden]{display:none!important}#contactImport{display:grid;gap:10px}#contactImport h3,#contactImport p{margin:0}#contactImport details{font-size:13px;line-height:1.5}#contactImport details p{padding-top:8px}.contact-import-panel{display:grid;gap:10px;min-width:0}.contact-import-panel>div{display:grid;gap:6px;max-height:280px;overflow:auto}.contact-import-panel button{white-space:normal;min-height:44px;overflow-wrap:anywhere}.contact-import-panel select{width:100%;min-width:0;max-width:100%}</style></head>
 <body>
   <div id="login" class="login">
     <img class="a1-login-logo" src="a1-logo.png" alt="A-1 Plumbing & Heating">
@@ -105,6 +105,18 @@
 </form><p class="meta">Use Team & Schedule to book and assign work in FieldOps. Existing Google Calendar appointments must be reconciled before booking them again.</p><div id="jobs" class="leads"><div class="empty">Choose Jobs below to load your work.</div></div></section>
 <section id="customerView" style="display:none"><div class="job-toolbar"><button id="newCustomerBtn" type="button" class="convert">New Client</button><input id="customerSearch" class="search" type="search" placeholder="Search customers" aria-label="Search customers"></div><form id="customerForm" class="estimate-form" style="display:none">
 <h2 id="clientFormTitle">New client</h2>
+<section id="contactImport" class="ai-panel" aria-label="Import phone contact">
+  <h3>Import from Contacts</h3>
+  <p class="meta">Fill in a client's name, phone, email and address from their contact card. Review before saving.</p>
+  <div class="actions">
+    <button type="button" id="pickClientContact" class="convert" hidden>Choose phone contact</button>
+    <button type="button" id="importClientContactBtn" class="convert">Import contact card (.vcf)</button>
+  </div>
+  <input type="file" id="clientContactFile" accept=".vcf,.vcard,text/vcard,text/x-vcard" hidden>
+  <details><summary>How to import from iPhone</summary><p class="meta">Open Contacts, select the person, tap Share Contact, choose the fields and tap Done. Choose Save to Files if available, then return here and select the saved .vcf contact card. For a contact list, export it from Contacts → Lists. Choose only the person you need below.</p></details>
+  <p id="contactImportStatus" class="meta" role="status" aria-live="polite"></p>
+  <div id="contactImportPanel" class="contact-import-panel"></div>
+</section>
 <label>Name<input id="clientName" required maxlength="160" autocomplete="name"></label>
 <label>Email<input id="clientEmail" type="email" autocomplete="email" placeholder="Needed to email a quote"></label>
 <label>Phone<input id="clientPhone" type="tel" autocomplete="tel"></label>
@@ -1410,6 +1422,17 @@ window.openDeliveryHistory=async(kind,id)=>{
  };
 })();</script>
 <script>window.openEstimateProposalSettings=async id=>{if(!id)return;const generation=showTool(),body=document.getElementById('fieldToolsBody'),valid=()=>generation===toolGeneration&&!!getAccessKey();const request=async(op,extra={})=>{if(!valid())throw Error('Reopen proposal settings after signing in.');const r=await fetch('/api/documents',{method:'POST',headers:{'Content-Type':'application/json','x-fieldops-key':getAccessKey()},body:JSON.stringify({action:'tools',op,estimate_id:id,...extra}),signal:AbortSignal.timeout(30000)});const j=await r.json();if(!r.ok)throw Error(j.error||'Proposal request failed');return j;};try{await window.A1ProposalOffice.open({parent:body,request,valid,estimateTitle:estimateCache.find(e=>e.id===id)?.title||'Project proposal'});}catch(e){if(valid())body.textContent=e.message;}};</script>
+<script>
+(function(){
+const form=document.getElementById('customerForm'),area=document.getElementById('contactImport'),view=document.getElementById('customerView');
+const active=()=>!!getAccessKey()&&editingClientId===null&&form.style.display!=='none'&&view.style.display!=='none';
+const importer=window.A1ContactImport.install({form,clients:()=>customerCache||[],onExisting:id=>window.editClient(id),active});
+document.getElementById('importClientContactBtn').onclick=()=>{if(active())document.getElementById('clientContactFile').click();};
+const refresh=()=>{const isNew=active();area.hidden=!isNew;if(!isNew)importer?.clear();};
+const observer=new MutationObserver(refresh);observer.observe(form,{attributes:true,attributeFilter:['style']});observer.observe(view,{attributes:true,attributeFilter:['style']});
+form.addEventListener('reset',()=>queueMicrotask(refresh));refresh();
+})();
+</script>
 </body>
 </html>
 
