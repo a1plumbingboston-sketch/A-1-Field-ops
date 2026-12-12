@@ -1,9 +1,100 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>A-1 Customer Document</title><link rel="stylesheet" href="document-system.css"><style>@font-face{font-family:A1Signature;src:url(signature-font.ttf) format("truetype");font-weight:400 700;font-display:block}body{margin:0;background:#eee;font-family:Arial,sans-serif}.wrap{max-width:850px;padding:16px;margin:auto}.status{padding:16px;background:white}.current-payment{margin-bottom:16px;background:#f7f3e9;border:1px solid #d8d0c2;border-radius:14px;color:#18394b}.current-payment h2{font-size:18px;margin:0 0 8px}.current-payment-amount{font-size:30px}.current-payment small{display:block;line-height:1.5;color:#586873}button{font:inherit}button:disabled{opacity:.6}@media(max-width:600px){.wrap{padding:0}}</style></head><body><main class="wrap" id="app"><p class="status">Loading document…</p></main><script src="document-system.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>A-1 Customer Document</title><link rel="stylesheet" href="document-system.css"><link rel="stylesheet" href="proposal-presentation.css"><style>@font-face{font-family:A1Signature;src:url(signature-font.ttf) format("truetype");font-weight:400 700;font-display:block}body{margin:0;background:#eee;font-family:Arial,sans-serif}.wrap{max-width:850px;padding:16px;margin:auto}.status{padding:16px;background:white}.current-payment{margin-bottom:16px;background:#f7f3e9;border:1px solid #d8d0c2;border-radius:14px;color:#18394b}.current-payment h2{font-size:18px;margin:0 0 8px}.current-payment-amount{font-size:30px}.current-payment small{display:block;line-height:1.5;color:#586873}button{font:inherit}button:disabled{opacity:.6}@media(max-width:600px){.wrap{padding:0}}
+/* Estimate portal: presentation only; the preserved agreement remains authoritative. */
+.proposal-hero{margin:0 0 16px;padding:clamp(20px,5vw,40px);background:#242321;color:#faf7f0;border-radius:18px;font-family:Arial,sans-serif;overflow-wrap:anywhere}
+.proposal-brand{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #54514d}
+.proposal-brand img{width:76px;max-height:64px;object-fit:contain;background:#fff;border-radius:8px;padding:5px}
+.proposal-brand b{display:block;font-size:14px;letter-spacing:.03em}
+.proposal-brand small,.proposal-kicker,.proposal-meta dt{color:#d1c9bc;font-size:12px;letter-spacing:.06em}
+.proposal-kicker{margin:24px 0 8px;text-transform:uppercase}
+.proposal-hero h1{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:0 0 12px;color:#faf7f0}
+.proposal-hero p{line-height:1.55;margin:8px 0}
+.proposal-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0;padding:16px 0;border-block:1px solid #54514d}
+.proposal-meta dt{margin-bottom:6px}.proposal-meta dd{margin:0;font-size:16px;line-height:1.4}.proposal-meta .proposal-price{font-size:clamp(24px,5vw,34px);font-weight:700;font-variant-numeric:tabular-nums}
+.proposal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.proposal-actions a{display:inline-block;border-radius:8px;padding:12px 16px;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4}
+.proposal-primary{color:#242321;background:#f3e6cf}.proposal-secondary{color:#faf7f0;border:1px solid #a59c90}
+.proposal-actions a:focus-visible{outline:3px solid #dfc28c;outline-offset:3px}
+.proposal-note{font-size:13px;color:#d1c9bc}
+.project-panel{background:#fff;border:1px solid #e5ded3;border-radius:14px;margin:0 0 16px;padding:22px;color:#242321;font:15px/1.5 Arial,sans-serif}
+.project-panel h2{font-size:21px;margin:0 0 12px}.project-panel p{margin:7px 0}
+.project-panel ol{padding-left:24px;margin:12px 0}.project-panel li{padding:5px 0}
+.project-panel .project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.project-panel a{color:#644e36;font-weight:bold}.project-panel [data-state="done"]{color:#276444}
+@media print{.project-panel{display:none!important}}
+#proposal-agreement{scroll-margin-top:12px}.proposal-hero[hidden]{display:none}
+@media(max-width:600px){.proposal-hero{border-radius:0;margin-bottom:12px}.proposal-meta{grid-template-columns:1fr}.proposal-actions a{flex:1 1 100%;text-align:center}}
+@media print{.proposal-hero{display:none!important}}
+
+/* Optional project choices are outside the preserved base agreement. */
+.proposal-options h3{margin:20px 0 8px}.proposal-option-row{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid #e9e3d8;padding:12px 0}.proposal-option-row>div{flex:1;min-width:0;overflow-wrap:anywhere}.proposal-option-row small{display:block;color:#655e56;line-height:1.5;margin-top:4px}.proposal-option-row>strong{white-space:nowrap;font-variant-numeric:tabular-nums}.proposal-option-choice input{accent-color:#644e36;width:21px;height:21px;flex-shrink:0}.proposal-option-total{background:#f2e9dc;padding:16px;border-radius:12px;margin:18px 0;color:#382c25}.proposal-option-total small{display:block}.proposal-option-total strong{font-size:clamp(26px,5vw,34px)}.proposal-options textarea{box-sizing:border-box;display:block;width:100%;font:inherit;padding:12px;border:1px solid #b9ad9a;border-radius:8px;margin:8px 0}.proposal-options button,.proposal-gallery-nav button{border:1px solid #8c7961;background:white;color:#382c25;border-radius:8px;padding:11px 14px;margin:5px 4px 5px 0;cursor:pointer;min-height:44px}.proposal-options .proposal-response-primary{background:#382c25;color:#fff}.proposal-options button:disabled,.proposal-gallery-nav button:disabled{opacity:.45;cursor:default}.proposal-response-note{font-size:13px;color:#655e56}.proposal-options a{display:inline-block;margin:12px 0 0}.proposal-gallery-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;position:relative}.proposal-gallery-strip>.cd-visual{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box}.proposal-gallery-strip .cd-visual img{width:100%;height:clamp(210px,50vw,480px);object-fit:contain;background:#eee9e1}.proposal-gallery-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.proposal-gallery-nav span{margin-right:auto}.proposal-gallery-nav p{flex-basis:100%}.project-panel [hidden],#proposal-sign-hint[hidden]{display:none!important}
+</style></head><body><main class="wrap" id="app"><p class="status">Loading document…</p></main><script src="document-system.js"></script><script src="proposal-portal.js"></script><script src="room-layout.js"></script><script src="proposal-customer.js"></script><script src="proposal-presentation.js"></script><script>
 const app=document.getElementById('app'),token=new URLSearchParams(location.search).get('token')||'',esc=A1Documents.esc;
-let session,canvas,ctx,drawing=false,hasInk=false,saving=false,activePointer=null;
-function render(){const s=session;document.title='A-1 '+A1Documents.labels[s.kind];const existing=document.getElementById('saved-style');if(existing)existing.remove();const style=document.createElement('style');style.id='saved-style';style.textContent=s.snapshot.css||'';document.head.append(style);app.innerHTML=s.snapshot.html;const locationBlock=app.querySelector('.cd-parties > div:nth-child(2)');const locationLines=locationBlock?Array.from(locationBlock.children).filter(el=>el.tagName==='DIV'):[];if(locationLines.length>1&&locationLines[0].textContent===String(s.snapshot.doc?.title||'Service work'))locationLines[0].remove();const notice=document.createElement('section');notice.className='status';notice.innerHTML=s.signed_at?'<b>Signed document saved</b><p>Download your permanent signed PDF below.</p>':'<b>Review your read-only document, then sign below</b><p>Prices, scope and terms cannot be edited here. Contact A-1 if corrections are needed. No Google Docs or PDF editor is required.</p><a href="#signature-slot" id="go-sign">Go to signature box</a>';app.prepend(notice);showCurrentPayment(s.current_payment);const slot=document.getElementById('signature-slot');if(!slot)throw new Error('Document signature area is missing');
- if(s.signed_at){slot.innerHTML=`<img class="cd-signature" alt="Customer signature" src="${esc(s.signature_data)}"><p><b>Signed by ${esc(s.customer_name)}</b> · ${esc(new Date(s.signed_at).toLocaleString())}</p>${s.exceptions?`<p>Completion exceptions: ${esc(s.exceptions)}</p>`:''}<p>This signed document is preserved. Later changes require a separate change order.</p><a class="cd-download" href="/api/signing-session?token=${encodeURIComponent(token)}&download=pdf">Download signed PDF</a>`;return;}
- slot.innerHTML=`<div class="cd-sign-controls"><p>Enter your full name. Review your signature below, then tap <b>Sign &amp; Accept</b> to adopt it as your electronic signature. Your signature will appear in this area on the saved PDF.</p><label for="name">Full name (required)</label><input id="name" autocomplete="name" required minlength="2" maxlength="120"><p>Your signature</p><canvas id="sig" width="900" height="350" role="img" aria-label="Preview of your typed signature" style="aspect-ratio:18/7;height:auto;min-height:140px;border:2px solid #c9202f;pointer-events:none"></canvas><button id="sign" type="button" class="primary">Sign &amp; Accept</button><div role="status" id="msg"></div></div>`;setupTypedSignature();if(location.hash==='#signature-slot')slot.scrollIntoView({block:'start'});}
+let session,canvas,ctx,drawing=false,hasInk=false,saving=false,activePointer=null,baseReviewReady=true;
+function setBaseReviewReady(value){baseReviewReady=!!value;const btn=document.getElementById('sign');if(btn&&!saving)btn.disabled=!baseReviewReady;const hint=document.getElementById('proposal-sign-hint');if(hint)hint.hidden=baseReviewReady;}
+
+function proposalHero(s){
+ // Only use the saved estimate snapshot. No repricing, internal cost fields, or job photos.
+ if(s?.kind!=='estimate'||!s.snapshot?.doc)return '';
+ const d=s.snapshot.doc,customer=s.snapshot.customer||{},job=s.snapshot.job||{};
+ const total=Number(d.total);
+ if(d.total==null||!Number.isFinite(total)||total<0)return '';
+ const title=esc(d.title||'Your plumbing and heating project');
+ const number=esc(d.estimate_number||String(d.id||'').slice(0,8)||'—');
+ const address=esc(job.address||[customer.address,customer.city,customer.state,customer.zip].filter(Boolean).join(', ')||'');
+ const validity=d.valid_until?esc(d.valid_until):'See the estimate below';
+ const name=esc(customer.name||'');
+ return '<section class="proposal-hero" aria-label="Your A-1 project proposal">'+
+ '<div class="proposal-brand"><img src="/a1-logo.png" alt=""><div><b>A-1 Plumbing &amp; Heating Co.</b><small>BUILT ON TRUST.</small></div></div>'+
+ '<p class="proposal-kicker">'+(s.signed_at?'Your project · #':'Personalized proposal · #')+number+'</p><h1>'+title+'</h1>'+
+ (name?'<p>Prepared for '+name+'</p>':'')+(address?'<p>'+address+'</p>':'')+
+ '<dl class="proposal-meta"><div><dt>Project investment</dt><dd class="proposal-price">'+esc(A1Documents.money(total))+'</dd></div><div><dt>Estimate valid through</dt><dd>'+validity+'</dd></div></dl>'+
+ (s.signed_at?'<p>Your signed agreement is preserved below. Check the project tracker for current updates.</p>':'<p>Review the itemized scope, price, exclusions and service agreement below. If anything needs changing, contact A-1 before signing.</p>')+
+ '<div class="proposal-actions"><a class="proposal-primary" href="#proposal-agreement">View scope &amp; agreement</a><a class="proposal-secondary" href="tel:3392244517">Questions or changes? Call A-1</a><a class="proposal-secondary" href="/api/signing-session?token='+encodeURIComponent(token)+'&amp;download='+ (s.signed_at?'pdf':'proposal')+'">Download PDF</a></div>'+
+ '<p class="proposal-note">'+(s.signed_at?'Original proposal amount. Approved changes and current billing may differ.':'No payment is collected on this page. Your signature is only recorded when you explicitly sign the agreement below.')+'</p></section>';
+}
+function showProposalHero(s){
+ const markup=proposalHero(s);
+ if(!markup)return false;
+ const agreement=app.querySelector('.customer-document');
+ if(!agreement)return false;
+ agreement.id='proposal-agreement';
+ // Remove a duplicate top-level heading, but retain the original document heading for print.
+ const template=document.createElement('template');template.innerHTML=markup;
+ app.prepend(template.content);
+ return true;
+}
+
+function showProject(s){
+ const p=s.project;
+ if(!p||s.kind!=='estimate')return;
+ const box=document.createElement('section');box.className='project-panel';box.setAttribute('aria-label','Project tracker');
+ const add=(tag,value,parent=box)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;};
+ add('h2','Your project tracker');
+ const steps=add('ol','');
+ const signed=p.agreement==='signed';
+ const job=p.job||{},payment=p.payment;
+ for(const [label,done] of [
+ ['Proposal available',true],
+ [signed?'Agreement signed':'Review and sign agreement',signed],
+ [job.status==='cancelled'?'Project cancelled':job.label||'Scheduling to be confirmed',['scheduled','in_progress','completed'].includes(job.status)],
+ [job.status==='completed'?'Work completed':'Project completion',job.status==='completed'],
+ [payment?.status==='settled'?'Payment complete':payment?.status==='pending'?'Payment processing':'Billing and final payment',payment?.status==='settled']
+ ]){const li=add('li',(done?'✓ ':'')+label,steps);if(done)li.dataset.state='done';}
+ if(job.scheduled_at){const date=new Date(job.scheduled_at);if(Number.isFinite(date.getTime()))add('p','Scheduled: '+date.toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET');}
+ if(p.approved_changes?.length){add('h3','Approved changes');for(const ch of p.approved_changes)add('p','#'+ch.number+' · '+ch.title+' · '+A1Documents.money(ch.amount));}
+ if(payment&&['due','pending','settled','credit'].includes(payment.status)){add('p','Recorded payments: '+A1Documents.money(payment.paid));add('p',(payment.status==='credit'?'Credit balance: ':'Invoice balance: ')+A1Documents.money(Math.abs(payment.balance)));}
+ else if(signed)add('p','Current billing is not confirmed here. Contact A-1 for an updated invoice or payment link.');
+ if(p.data_unavailable)add('p','Some current project information could not be loaded. Contact A-1 to confirm.');
+ const links=add('div','');links.className='project-links';
+ const email=add('a',signed?'Request service or warranty assistance':'Request a proposal revision',links);
+ email.href='mailto:a1plumbingboston@gmail.com?subject='+encodeURIComponent('A-1 proposal #'+(s.snapshot.doc.estimate_number||''));
+ const phone=add('a','Call A-1',links);phone.href='tel:3392244517';
+ const hero=app.querySelector('.proposal-hero');if(hero)hero.after(box);else app.prepend(box);
+}
+
+function render(){const s=session;document.title='A-1 '+A1Documents.labels[s.kind];const existing=document.getElementById('saved-style');if(existing)existing.remove();const style=document.createElement('style');style.id='saved-style';style.textContent=s.snapshot.css||'';document.head.append(style);app.innerHTML=s.snapshot.html;const locationBlock=app.querySelector('.cd-parties > div:nth-child(2)');const locationLines=locationBlock?Array.from(locationBlock.children).filter(el=>el.tagName==='DIV'):[];if(locationLines.length>1&&locationLines[0].textContent===String(s.snapshot.doc?.title||'Service work'))locationLines[0].remove();const notice=document.createElement('section');notice.className='status';notice.innerHTML=s.signed_at?'<b>Signed document saved</b><p>Download your permanent signed PDF below.</p>':'<b>Review your read-only document, then sign below</b><p>Prices, scope and terms cannot be edited here. Contact A-1 if corrections are needed. No Google Docs or PDF editor is required.</p><a href="#signature-slot" id="go-sign">Go to signature box</a>';if(!showProposalHero(s))app.prepend(notice);showProject(s);showCurrentPayment(s.current_payment);baseReviewReady=!s.proposal||!!s.signed_at;window.A1CustomerProposal.showPlan(app,s,token,setBaseReviewReady);const slot=document.getElementById('signature-slot');if(!slot)throw new Error('Document signature area is missing');
+ if(s.signed_at){slot.innerHTML=`<img class="cd-signature" alt="Customer signature" src="${esc(s.signature_data)}"><p><b>Signed by ${esc(s.customer_name)}</b> · ${esc(new Date(s.signed_at).toLocaleString())}</p>${s.exceptions?`<p>Completion exceptions: ${esc(s.exceptions)}</p>`:''}<p>This signed document is preserved. Later changes require a separate change order.</p><a class="cd-download" href="/api/signing-session?token=${encodeURIComponent(token)}&download=pdf">Download signed PDF</a>`;if(s.kind==='estimate')window.A1ProposalPresentation.mount(app,s.snapshot,{signed:!!s.signed_at,downloadUrl:'/api/signing-session?token='+encodeURIComponent(token)+'&download='+(s.signed_at?'pdf':'proposal')});return;}
+ slot.innerHTML=`<div class="cd-sign-controls"><p>Enter your full name. Review your signature below, then tap <b>Sign &amp; Accept</b> to adopt it as your electronic signature. Your signature will appear in this area on the saved PDF.</p><label for="name">Full name (required)</label><input id="name" autocomplete="name" required minlength="2" maxlength="120"><p>Your signature</p><canvas id="sig" width="900" height="350" role="img" aria-label="Preview of your typed signature" style="aspect-ratio:18/7;height:auto;min-height:140px;border:2px solid #c9202f;pointer-events:none"></canvas><button id="sign" type="button" class="primary">Sign &amp; Accept</button><p id="proposal-sign-hint" hidden>Confirm the original proposal above before signing, or request a revised quote.</p><div role="status" id="msg"></div></div>`;setupTypedSignature();setBaseReviewReady(baseReviewReady);if(s.kind==='estimate')window.A1ProposalPresentation.mount(app,s.snapshot,{signed:!!s.signed_at,downloadUrl:'/api/signing-session?token='+encodeURIComponent(token)+'&download='+(s.signed_at?'pdf':'proposal')});if(location.hash==='#signature-slot')slot.scrollIntoView({block:'start'});}
 
 function showCurrentPayment(p){
  if(!p)return;const box=document.createElement('section');box.className='status current-payment';box.setAttribute('aria-label','Current payment status');
@@ -30,7 +121,7 @@ function setupCanvas(){
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===activePointer){drawing=false;activePointer=null;}};
  document.getElementById('clear').onclick=()=>{if(saving)return;ctx.fillRect(0,0,900,350);hasInk=false;document.getElementById('msg').textContent='Signature cleared. Draw again in the box.';};document.getElementById('sign').onclick=sign;
 }
-async function sign(){if(saving)return;const btn=document.getElementById('sign'),msg=document.getElementById('msg'),name=document.getElementById('name').value.trim();if(name.length<2||!hasInk){msg.textContent='Enter your full name and wait for your signature to appear.';return;}saving=true;document.querySelectorAll('.cd-sign-controls input,.cd-sign-controls textarea,.cd-sign-controls button').forEach(e=>e.disabled=true);msg.textContent='Saving signed document…';try{const r=await fetch('/api/sign-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,customer_name:name,signature_data:canvas.toDataURL('image/jpeg',.9),exceptions:document.getElementById('exceptions')?.value||''})}),j=await r.json();if(!r.ok)throw new Error(j.error||'Could not sign');await load();if(j.customer_copy_sent===false){const note=document.createElement('p');note.textContent='Your signature is saved. Email delivery did not complete; use Download signed PDF to keep your copy.';app.append(note);}}catch(e){msg.textContent=e.message;document.querySelectorAll('.cd-sign-controls input,.cd-sign-controls textarea,.cd-sign-controls button').forEach(e=>e.disabled=false);}finally{saving=false;}}
+async function sign(){if(saving||!baseReviewReady)return;const btn=document.getElementById('sign'),msg=document.getElementById('msg'),name=document.getElementById('name').value.trim();if(name.length<2||!hasInk){msg.textContent='Enter your full name and wait for your signature to appear.';return;}saving=true;document.querySelectorAll('.cd-sign-controls input,.cd-sign-controls textarea,.cd-sign-controls button').forEach(e=>e.disabled=true);msg.textContent='Saving signed document…';try{const r=await fetch('/api/sign-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,customer_name:name,signature_data:canvas.toDataURL('image/jpeg',.9),exceptions:document.getElementById('exceptions')?.value||''})}),j=await r.json();if(!r.ok)throw new Error(j.error||'Could not sign');await load();if(j.customer_copy_sent===false){const note=document.createElement('p');note.textContent='Your signature is saved. Email delivery did not complete; use Download signed PDF to keep your copy.';app.append(note);}}catch(e){msg.textContent=e.message;document.querySelectorAll('.cd-sign-controls input,.cd-sign-controls textarea,.cd-sign-controls button').forEach(e=>e.disabled=false);}finally{saving=false;setBaseReviewReady(baseReviewReady);}}
 async function load(){try{const r=await fetch('/api/signing-session?token='+encodeURIComponent(token)),j=await r.json();if(!r.ok)throw new Error(j.error||'Could not open document');session=j;render();}catch(e){app.innerHTML=`<p class="status">${esc(e.message)}</p>`;}}
 load();
 </script></body></html>
