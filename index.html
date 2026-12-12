@@ -128,7 +128,7 @@
 <div class="ops-step" id="opsStep3">03 / Customer scope and line items</div><h3 class="entry-section">Customer line items</h3><p id="estimateItemsHelp" class="entry-help">Use quantity 1 for a fixed-price task, or enter the number of units or hours. Enter the customer price per unit, including any material markup; these rows do not add markup automatically.</p><label style="display:flex;align-items:center;gap:10px"><input id="estTruckFee" type="checkbox" style="width:auto"> Add truck fee ($75)</label><div id="estimateItems"></div>
 <button type="button" id="addEstimateItem">+ Add line item</button>
 <label>Estimate discount ($ off total)<input id="estDiscount" type="number" min="0" step="0.01" value="0" oninput="calcEstimateTotal()"></label><p class="meta">Deducted from the quote before tax. Enter 0 for no discount.</p><p id="estDiscountWarning" class="meta" style="color:#c9202f" role="status"></p><div class="estimate-total">Estimate total: <b id="estimateTotal">$0.00</b></div>
-<div id="estimateMargin" class="meta"></div><section id="opsDraftPreview" aria-label="Customer proposal preview"><div class="ops-num">04 / CUSTOMER VIEW — UNSAVED PREVIEW</div><h3 id="opsPreviewTitle">Your project proposal</h3><p id="opsPreviewScope"></p><div id="opsPreviewLines"></div><p id="opsPreviewTotal">$0.00</p><p>Save and review the official proposal before sharing.</p></section><section id="opsAuditPanel" aria-label="Professional proposal review"><div class="ops-step">05 / Final proposal review</div><p class="meta">One review of the complete title, scope, line items and missing information. AI cannot change pricing or send your proposal.</p><button id="opsAuditBtn" type="button" class="convert">✦ Review entire proposal</button><button id="opsAuditCancel" type="button" hidden>Cancel review</button><div id="opsAuditResult" role="status" aria-live="polite"></div></section><p id="quoteDraftStatus" class="meta" role="status"></p>
+<div id="estimateMargin" class="meta"></div><section id="opsDraftPreview" aria-label="Customer proposal preview"><div class="ops-num">04 / CUSTOMER VIEW — UNSAVED PREVIEW</div><h3 id="opsPreviewTitle">Your project proposal</h3><p id="opsPreviewScope"></p><div id="opsPreviewLines"></div><p id="opsPreviewTotal">$0.00</p><p>Save and review the official proposal before sharing.</p></section><section id="opsAuditPanel" aria-label="Professional proposal review"><div class="ops-step">05 / Final proposal review</div><p class="meta">One review of the complete title, scope, line items, missing information and suggested selling price. Pricing suggestions are internal; AI never changes or sends your quote.</p><button id="opsAuditBtn" type="button" class="convert">✦ Review entire proposal</button><button id="opsAuditCancel" type="button" hidden>Cancel review</button><div id="opsAuditResult" role="status" aria-live="polite"></div></section><p id="quoteDraftStatus" class="meta" role="status"></p>
 <p id="estimateTaxNote" class="meta" hidden></p><button type="submit" id="saveEstimateButton" class="convert">Save Draft Estimate</button><div id="estimateEditActions" class="job-toolbar" hidden><button type="button" id="copyEstimateAsNew">Copy as new quote</button><button type="button" id="cancelEstimateEdit">Cancel editing</button></div>
 </form>
 <div class="ops-heading"><h3>Proposal pipeline</h3><small id="opsQuoteCount"></small></div><div class="item-grid entry-grid" style="margin-bottom:14px"><label>Find proposal<input type="search" id="opsQuoteSearch" placeholder="Customer, project or quote number"></label><label>Stage<select id="opsQuoteFilter"><option value="all">All stages</option><option value="draft">Draft</option><option value="sent">Sent</option><option value="approved">Approved</option><option value="converted">Converted</option><option value="declined">Declined</option></select></label></div><div id="estimates" class="leads"><div class="empty">Choose Estimates below to load estimates.</div></div></section>
@@ -1302,10 +1302,30 @@ window.openDeliveryHistory=async(kind,id)=>{
  if(!form||!button||!panel||!cancel)return;
  let active=null;
  const rows=()=>Array.from(form.querySelectorAll('#estimateItems .estimate-item'));
- function snapshot(){return {mode:'proposal_audit',title:by('estTitle').value.trim(),description:by('estDescription').value.trim(),notes:estimateEditor?.notes||'',difficulty:by('estDescriptionQuestion8').value,pricing_mode:by('estPricingMode').value,discount:Number(by('estDiscount').value||0),tax:Number(estimateEditor?.tax||0),items:rows().map(r=>({description:r.querySelector('.item-desc').value.trim(),quantity:Number(r.querySelector('.item-qty').value),unit_price:Number(r.querySelector('.item-unit').value)}))};}
+ function snapshot(){return {mode:'proposal_audit',title:by('estTitle').value.trim(),description:by('estDescription').value.trim(),notes:estimateEditor?.notes||'',difficulty:by('estDescriptionQuestion8').value,pricing_mode:by('estPricingMode').value,discount:Number(by('estDiscount').value||0),tax:Number(estimateEditor?.tax||0),pricing:{hours:by('estLaborHours').value,rate:by('estLaborRate').value,materialCost:by('estMaterialCost').value,markup:by('estMarkup').value,fittings:by('estContingency').value,truckFee:estimateTruckAmount()},items:rows().map(r=>({description:r.querySelector('.item-desc').value.trim(),quantity:Number(r.querySelector('.item-qty').value),unit_price:Number(r.querySelector('.item-unit').value)}))};}
  function fingerprint(){return JSON.stringify({draft:quoteSaveRequestId,customer:by('estCustomerId').value,job:by('estJobId').value,fields:snapshot()});}
  function add(tag,value,parent=panel){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;}
  function checkList(title,values){if(!values?.length)return;add('h4',title);const list=add('ul','');for(const v of values)add('li',v,list);}
+ function showPrice(p){
+ if(!p)return;
+ const section=add('section','');section.style.cssText='background:#f2e9dc;border:1px solid #d7c6ad;border-radius:12px;padding:16px;margin:12px 0;color:#382c25';
+ add('div','PRIVATE · PRICING GUIDANCE',section).className='eyebrow';
+ add('h3','Suggested selling price',section);
+ add('p','Current proposal: '+money(p.current_total),section);
+ if(p.range){
+  add('div',money(p.range.likely),section).style.cssText='font-size:32px;font-weight:800;line-height:1.2';
+  add('p','Estimated range: '+money(p.range.low)+' – '+money(p.range.high),section);
+  const diff=p.difference;
+  add('p',diff>0?money(diff)+' above your current quote':diff<0?money(-diff)+' below your current quote':'Matches your current quote',section);
+  const breakdown=add('ul','',section),b=p.breakdown;
+  for(const [label,value] of [['Labor',b.labor],['Materials billed',b.materials],['Fittings allowance',b.allowance],['Truck fee',b.truckFee],['Discount',-b.discount],['Existing tax',b.tax]])if(value||label==='Labor'||label==='Materials billed')add('li',label+': '+money(value),breakdown);
+ }else add('p','Cannot calculate a complete suggested price yet: '+(p.missing||[]).join('; ')+'.',section);
+ if(p.hours)add('p',(p.hours_source==='ai_estimate'?'AI-estimated':'Your entered')+' total technician-hours: '+p.hours.likely+' (range '+p.hours.low+'–'+p.hours.high+').'+(p.entered_hours!==null?' Entered: '+p.entered_hours+'.':''),section);
+ if(p.rate!==null)add('p','Your hourly selling rate: '+money(p.rate),section);
+ if(p.material_cost)add('p',(p.material_source==='ai_unverified'?'Unverified AI materials cost estimate':'Your entered raw materials cost')+': '+money(p.material_cost.likely)+(p.material_source==='ai_unverified'?' (range '+money(p.material_cost.low)+'–'+money(p.material_cost.high)+'). Confirm supplier prices before quoting.':'.'),section);
+ if(p.reason)add('p',p.reason,section);
+ add('p','Advisory only. No live market or supplier prices verified. Existing discount, tax and optional fees are held constant. Review any separately priced work or permits. Nothing is applied automatically.',section).className='meta';
+ }
  cancel.onclick=()=>active?.abort();
  button.onclick=async()=>{
  if(active)return;
@@ -1317,6 +1337,7 @@ window.openDeliveryHistory=async(kind,id)=>{
  const result=await response.json();if(!response.ok)throw Error(result.error||'Proposal review unavailable.');
  if(before!==fingerprint()){panel.textContent='The draft changed during review. Review the current version again.';return;}
  panel.replaceChildren();
+ showPrice(result.pricing);
  if(result.status!=='complete'){add('h3','Local completeness check');add('p',result.reason||'AI is unavailable. No AI wording was generated.');checkList('Review before sending',result.checks);return;}
  const draft=result.draft;
  if(!draft||!Array.isArray(draft.items)||draft.items.length!==original.items.length||draft.items.some((i,n)=>i.index!==n||typeof i.description!=='string')||typeof draft.title!=='string'||typeof draft.description!=='string')throw Error('Incomplete review. Your draft is unchanged.');
