@@ -56,16 +56,16 @@ function galleryHtml(visuals=[]){
  if(!visuals.length)return '';
  return '<section class="cd-visuals"><h2>Project visuals</h2><div class="cd-visual-grid">'+visuals.map(p=>{
   if(!visualLabels[p.category]||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(p.image_data)||p.image_data.length>350000)throw Error('Invalid project visual.');
-  return '<figure class="cd-visual" data-a1-visual="'+esc(p.category)+'" data-caption="'+esc(encodeURIComponent(p.caption||''))+'"><img src="'+p.image_data+'" alt="'+esc(visualLabels[p.category])+'"><figcaption><b>'+esc(visualLabels[p.category])+'</b><span>'+esc(p.caption||'')+'</span><small>'+esc(visualNotices[p.category])+'</small></figcaption></figure>';
+  return '<figure class="cd-visual" data-a1-visual="'+esc(p.category)+'" data-caption="'+esc(encodeURIComponent(p.caption||''))+'"'+(p.layout_data?' data-room-model="'+esc(encodeURIComponent(JSON.stringify(p.layout_data)))+'"':'')+'><img src="'+p.image_data+'" alt="'+esc(visualLabels[p.category])+'"><figcaption><b>'+esc(visualLabels[p.category])+'</b><span>'+esc(p.caption||'')+'</span><small>'+esc(visualNotices[p.category])+'</small></figcaption></figure>';
  }).join('')+'</div></section>';
 }
 // The preserved HTML contains the exact chosen images; no mutable gallery lookup after signing.
 function documentVisuals(snapshot={}){
  if(Number(snapshot.template_version)<33)return [];
- const source=String(snapshot.html||''),pattern=/<figure class="cd-visual" data-a1-visual="(existing|problem|reference|concept|completed)" data-caption="([^"]*)"><img src="(data:image\/jpeg;base64,[A-Za-z0-9+/]+=*)"/g,images=[];
+ const source=String(snapshot.html||''),pattern=/<figure class="cd-visual" data-a1-visual="(existing|problem|reference|concept|completed)" data-caption="([^"]*)"(?: data-room-model="([^"]*)")?><img src="(data:image\/jpeg;base64,[A-Za-z0-9+/]+=*)"/g,images=[];
  for(const m of source.matchAll(pattern)){
-  if(m[3].length>350000||images.length>=3)throw Error('Preserved project gallery is invalid.');
-  images.push({category:m[1],caption:decodeURIComponent(m[2]),image_data:m[3],label:visualLabels[m[1]],notice:visualNotices[m[1]]});
+  if(m[4].length>350000||images.length>=3)throw Error('Preserved project gallery is invalid.');
+  images.push({category:m[1],caption:decodeURIComponent(m[2]),image_data:m[4],...(m[3]?{layout_data:JSON.parse(decodeURIComponent(m[3]))}:{}),label:visualLabels[m[1]],notice:visualNotices[m[1]]});
  }
  if(source.includes('class="cd-visuals"')&&!images.length)throw Error('Preserved project gallery is unavailable.');
  return images;
