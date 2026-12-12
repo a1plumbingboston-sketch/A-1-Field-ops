@@ -59,5 +59,31 @@
   if(location.hash==='#signature-slot'||location.hash==='#proposal-agreement')agreement.open=true;
   return true;
  }
- root.A1ProposalPresentation={mount,snapshotView};
+
+ // Invoice presentation uses the exact issued document, never recalculates or updates it.
+ function mountInvoice(host,snapshot,{signed=false,office=false,onPrint,onShare,downloadUrl}={}){
+  const original=host.querySelector('.customer-document');if(!original)return false;
+  const v=snapshotView(snapshot,original),d=snapshot.doc||{};if(!Number.isFinite(v.total)||v.total<0)return false;
+  const totals=[...original.querySelectorAll('.cd-totals>div')].map(row=>({label:row.querySelector('span')?.textContent?.trim(),value:row.querySelector('b')?.textContent?.trim()})).filter(row=>row.label&&row.value);
+  const balance=totals.find(t=>/^(balance due|credit balance)/i.test(t.label));
+  const current=host.querySelector('.current-payment'),notice=[...host.children].find(x=>x.classList.contains('status')&&x!==current);
+  const page=el('div','a1-proposal-page ap-invoice');const brand=add(page,'div','ap-brand'),logo=add(brand,'img');logo.src='/a1-logo.png';logo.alt='A-1 Plumbing & Heating';const ident=add(brand,'div');add(ident,'strong','','A-1 PLUMBING & HEATING');add(ident,'span','','BUILT ON TRUST.');add(brand,'span','ap-badge','INVOICE'+(signed?' · SIGNED':''));
+  const intro=add(page,'section','ap-intro');add(intro,'span','ap-overline','SERVICE INVOICE '+(d.invoice_number?'#'+d.invoice_number:''));add(intro,'h1','',d.title||'Plumbing & heating service');if(v.name)add(intro,'p','ap-address',v.name);if(v.address)add(intro,'p','ap-muted',v.address);if(d.created_at)add(intro,'p','ap-muted','Issued '+new Date(d.created_at).toLocaleDateString('en-US'));
+  const summary=add(page,'div','ap-stats');for(const [label,value] of [['Invoice total',money(v.total)],['Invoice',d.invoice_number?'#'+d.invoice_number:'Service'],['Record',signed?'Signed':'Issued']]){const stat=add(summary,'div');add(stat,'span','',label);add(stat,'strong','',value);}
+  let agreement;
+  const reveal=()=>{agreement.open=true;agreement.scrollIntoView({behavior:'smooth',block:'start'});};
+  if(current){current.classList.add('ap-embedded-panel');page.append(current);}
+  else if(balance){const account=card(page,'Payment summary at issue','INVOICE RECORD');const amt=add(account,'div','ap-total');add(amt,'span','',balance.label);add(amt,'strong','',balance.value);add(account,'p','ap-muted','This is the balance shown on the issued invoice, not a live payment-status check.');}
+  const scope=card(page,'Service details','SCOPE OF WORK');add(scope,'p','ap-scope',v.scope||'See itemized charges.');
+  if(v.visuals.length)visualHero(page,v.visuals);
+  const charges=card(page,'Itemized charges','INVOICE BREAKDOWN');for(const [i,item] of v.items.entries()){const row=add(charges,'div','ap-line');add(row,'span','ap-line-index',String(i+1).padStart(2,'0'));const text=add(row,'div','ap-line-name');add(text,'strong','',item.name);add(text,'p','ap-muted','Qty '+item.qty+' · '+item.unit+' each');add(row,'strong','',item.amount);}
+  for(const t of totals){const row=add(charges,'div',t.label==='Total'?'ap-total':'ap-line');if(t.label==='Total'){add(row,'span','',t.label);add(row,'strong','',t.value);}else{add(row,'span','ap-line-index','');add(row,'span','ap-line-name',t.label);add(row,'strong','',t.value);}}
+  if(v.notes){const notes=card(page,'Additional notes','SERVICE NOTES');add(notes,'p','ap-scope',v.notes);}
+  const actions=card(page,'Invoice & records','DOCUMENTS');add(actions,'p','ap-muted','The original issued document, payment terms and signature are preserved.');const controls=add(actions,'div','ap-cta');
+  button(controls,signed?'View signed invoice':'Review full invoice & signature',reveal,'ap-primary');if(office&&onShare)button(controls,'Open / share invoice',onShare,'ap-secondary');if(onPrint)button(controls,'Print / Save PDF',onPrint,'ap-secondary');if(downloadUrl){const a=add(controls,'a','ap-secondary','Download signed PDF');a.href=downloadUrl;}const call=add(controls,'a','ap-secondary','Questions? Call A-1');call.href='tel:3392244517';
+  agreement=add(page,'details','ap-agreement');add(agreement,'summary','','Full issued invoice, terms & signature');if(notice){notice.classList.add('ap-embedded-panel');agreement.append(notice);}agreement.append(original);host.prepend(page);
+  page.addEventListener('click',e=>{if(e.target.closest('a[href="#signature-slot"]'))agreement.open=true;});if(location.hash==='#signature-slot')agreement.open=true;
+  return true;
+ }
+ root.A1ProposalPresentation={mount,mountInvoice,snapshotView};
 })(globalThis);
