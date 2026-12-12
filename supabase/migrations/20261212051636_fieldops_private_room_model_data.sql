@@ -1,0 +1,1 @@
+alter table public.fieldops_estimate_photos add column layout_data jsonb check(layout_data is null or (category='concept' and jsonb_typeof(layout_data)='object' and octet_length(layout_data::text)<=12000));
