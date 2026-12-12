@@ -18,3 +18,13 @@ test('diagram includes measured dimensions and a conceptual-layout disclaimer',(
  const labels=commands.filter(x=>x[0]==='fillText').map(x=>x[1]);
  assert.ok(labels.includes('96 in'));assert.ok(labels.includes('120 in'));assert.ok(labels.some(x=>x.includes('CONCEPTUAL ROOM LAYOUT')));
 });
+
+test('3D model uses measured heights, rotates and leaves unknown heights as footprints',()=>{
+ const raw={...room,fixtures:[{...room.fixtures[0],height:24},{...room.fixtures[1],height:''}]};
+ const a=L.modelGeometry(raw,35,35),b=L.modelGeometry(raw,125,35);
+ assert.equal(a.p.fixtures[0].height,24);assert.equal(a.p.fixtures[1].height,null);assert.equal(a.faces.length,6);assert.notDeepEqual(a.floor,b.floor);assert.match(a.labels[1].text,/footprint/);
+ assert.throws(()=>L.validateLayout({...raw,fixtures:[{...raw.fixtures[0],height:-1}]}),/height/);
+ const commands=[];const ctx=new Proxy({measureText:t=>({width:t.length*9})},{get:(o,k)=>k in o?o[k]:(...args)=>commands.push([k,...args]),set:(o,k,v)=>{o[k]=v;return true;}});
+ L.drawModel({getContext:()=>ctx},raw);
+ assert.ok(commands.some(x=>x[0]==='fillText'&&String(x[1]).includes('NOT AN INSTALLATION DRAWING')));
+});
