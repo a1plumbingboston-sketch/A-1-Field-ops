@@ -1,3 +1,4 @@
+import '../document-system.js';
 import {reviewProposal} from '../lib/proposal-audit.js';
 import {withinDeadline} from '../request-deadline.js';
 import {remodelInvoiceContext,remodelInvoiceRules} from '../lib/remodel-invoice.js';
@@ -68,7 +69,7 @@ Rules:
   if(j.status&&j.status!=='completed')return res.status(502).json({error:'AI did not finish the line-item allocation. Try again.'});
   let draft;try{draft=JSON.parse(extractText(j));}catch{return res.status(502).json({error:'AI returned an unreadable split. Try again.'});}
   const rawItems=Array.isArray(draft?.items)?draft.items:[];
-  const items=rawItems.slice(0,20).map(i=>({description:clean(i?.description,200),weight:Number(i?.weight)})).filter(i=>i.description&&!callFeeWording.test(i.description)&&Number.isFinite(i.weight)&&i.weight>0);
+  const items=rawItems.slice(0,20).map(i=>({description:clean(i?.description,200),weight:Number(i?.weight)})).filter(i=>i.description&&!globalThis.A1Documents.containsPrivateCharge(i.description)&&Number.isFinite(i.weight)&&i.weight>0);
   if(items.length<(isEstimate?2:1))return res.status(502).json({error:'AI did not return a usable split. Try again, or add line items manually.'});
   const priced=allocateExactTotal(items,normalizedTotal);
   const sum=cents(priced.reduce((n,i)=>n+i.unit_price,0));
@@ -112,7 +113,7 @@ Rules:
   const items=rawItems.slice(0,8).map(i=>{
     const desc=clean(i?.description,200);
     const hours=Number(i?.hours);
-    if(!desc||callFeeWording.test(desc)||!Number.isFinite(hours)||hours<0||hours>1000)return null;
+    if(!desc||globalThis.A1Documents.containsPrivateCharge(desc)||!Number.isFinite(hours)||hours<0||hours>1000)return null;
     const {rate}=rateForDifficulty(i?.difficulty,range);
     return {description:desc,quantity:1,unit_price:cents(hours*rate)};
   }).filter(Boolean);
@@ -161,7 +162,7 @@ Rules:
 - Keys: brief_description (string), line_items (array of objects with description only), customer_message (string), review_notes (string; empty when no conflict or uncertainty needs review).
 - brief_description must be 1–2 short plain sentences, usually 15–35 words. No section headings or labels. State the work, equipment and customer-supplied materials when relevant. Avoid repeating line items, prices, truck fees or the same fault twice. Include an exclusion only when essential to understanding scope. Use access, condition and location details as background; mention them only if essential to the customer agreement. Never add work, testing or materials absent from the supplied facts.
 - ${isEstimate?'Describe the work as proposed/to be performed. Do not imply it is already completed.':'Describe only work supported by the supplied notes; do not invent completed work.'}
-- Rewrite each existing line item in the same order. Do not add or remove line items.
+- Rewrite each existing line item in the same order. Do not add or remove line items. Keep office-only truck fees and miscellaneous fittings allowances unchanged in their own internal rows; never mention them in customer-facing summaries, messages or other line descriptions.
 - Do not change quantities, prices, totals, taxes, warranty terms, permit claims, inspection claims, code-compliance claims, or work that was not supplied in the notes.
 - Do not invent parts, materials, brands, diagnostics, completed work, or promises.
 - Use plain customer-friendly plumbing language; avoid legalistic wording and unnecessary jargon.
@@ -176,7 +177,8 @@ ${remodelInvoiceRules}`;
     let draft;try{draft=JSON.parse(extractText(j));}catch{return res.status(502).json({error:'AI returned an unreadable invoice draft. Try again.'});}
     if(!draft||typeof draft.brief_description!=='string'||!Array.isArray(draft.line_items)||draft.line_items.length!==items.length||draft.line_items.some(i=>!clean(i?.description,500)))return res.status(502).json({error:'AI invoice draft was incomplete. Try again.'});
     draft.review_notes=clean(draft.review_notes,1800);draft.customer_message=clean(draft.customer_message,1000);draft.brief_description=clean(draft.brief_description,1200);
-    draft.line_items=draft.line_items.slice(0,items.length).map(v=>({description:clean(v?.description,500)}));
+    draft.line_items=draft.line_items.slice(0,items.length).map((v,i)=>({description:globalThis.A1Documents.isPrivateCharge(items[i].description)?items[i].description:clean(v?.description,500)}));
+    if([draft.brief_description,draft.customer_message,...draft.line_items.filter((_,i)=>!globalThis.A1Documents.isPrivateCharge(items[i].description)).map(v=>v.description)].some(globalThis.A1Documents.containsPrivateCharge))return res.status(502).json({error:'AI returned internal pricing wording. Your draft is unchanged.'});
     return res.status(200).json({draft,approved_quote_used:!!remodel.approved_quote,field_report_used:!!fieldReport,usage:j.usage||null,request_id:j.id||null});
   }catch(err){return res.status(err?.name==='TimeoutError'?503:500).json({error:err?.name==='TimeoutError'?'AI took too long to respond. Your draft is unchanged. Please try again.':err?.message||'Could not write invoice'});}
 }
