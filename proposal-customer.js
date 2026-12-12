@@ -35,7 +35,7 @@
   const boxes=[];
   if(p.options.length){
    make('h3','Optional package upgrades and extras',section);
-   make('p','Your original quote is the base package. Choose at most one package upgrade and any extra upgrades. The price preview is indicative; A-1 will prepare a revised quote for signature if you request changes.',section);
+   make('p','Choose at most one package upgrade and any extras. Selecting options updates the preview immediately. Apply them to generate the revised quote automatically. You will review and sign separately.',section);
    for(const o of p.options){
     const row=make('label',undefined,section);row.className='proposal-option-row proposal-option-choice';
     const input=make('input',undefined,row);input.type=o.type==='package'?'radio':'checkbox';if(o.type==='package')input.name='proposal-package';
@@ -43,14 +43,14 @@
     input.onchange=()=>{if(o.type==='package'){for(const b of boxes.filter(b=>b.o.type==='package'))selected.delete(b.o.id);if(input.checked)selected.add(o.id);}else if(input.checked)selected.add(o.id);else selected.delete(o.id);sync();};
    }
   }
-  const totalBox=make('div',undefined,section);totalBox.className='proposal-option-total';make('small','Indicative project investment',totalBox);const total=make('strong',P.money(base),totalBox);
+  const totalBox=make('div',undefined,section);totalBox.className='proposal-option-total';make('small','Updated project investment',totalBox);const total=make('strong',P.money(base),totalBox);
   const controls=make('div',undefined,section);controls.className='proposal-response-actions';
   const reset=action('Keep original quote',controls,()=>{selected.clear();for(const b of boxes)b.input.checked=false;sync();});
   const messageLabel=make('label','Questions or requested changes',section);const message=make('textarea',undefined,messageLabel);message.rows=3;message.maxLength=2000;message.placeholder='Tell A-1 what you would like to change.';
   const status=make('p','',section);status.setAttribute('role','status');
-  const requestOptions=action('Request revised quote with selected options',section,()=>send('options'));requestOptions.className='proposal-response-primary';
+  const requestOptions=action('Apply selected options & update proposal',section,()=>send('options'));requestOptions.className='proposal-response-primary';
   const revision=action('Request a revision',section,()=>send('revision'));
-  const approve=action('Confirm original proposal for contract review',section,()=>send('approve_base'));approve.className='proposal-response-primary';
+  const approve=action('Confirm proposal for contract review',section,()=>send('approve_base'));approve.className='proposal-response-primary';
   const signLink=make('a','Review agreement and sign',section);signLink.href='#signature-slot';
   const latest=make('p','',section);latest.className='proposal-response-note';
   function sync(){
@@ -60,11 +60,13 @@
    for(const b of boxes)b.input.disabled=busy;
    const canSign=state.latest?.kind==='approve_base'&&!selected.size;
    signLink.hidden=!canSign;onApproval?.(canSign);
-   latest.textContent=state.latest?({approve_base:'Original proposal review confirmed. The contract is not signed yet.',options:'Your option request is saved. A-1 must issue a revised quote before those options become part of your agreement.',revision:'Your revision request is saved. A-1 will review it; no contract or payment has been authorized.'}[state.latest.kind]||''):'Review the original proposal or request a change before signing.';
+   latest.textContent=state.latest?({approve_base:'Proposal review confirmed. The contract is not signed yet.',options:'Your option selection was recorded. Review the updated agreement before signing.',revision:'Your revision request is saved. A-1 will review it; no contract or payment has been authorized.'}[state.latest.kind]||''):'Review the original proposal or request a change before signing.';
   }
   async function send(kind){
    if(busy)return;
    if(kind==='approve_base'&&selected.size)return;
+   if(kind==='options'&&message.value.trim()){status.textContent='Send custom changes using Request a revision, or clear the message to apply pre-priced options automatically.';return;}
+   if(kind==='options'&&!confirm('Apply the selected upgrades to the quote at '+P.money(P.selection(p,base,[...selected]).total)+'? This updates the proposal but does not sign it or charge you.'))return;
    if(kind==='approve_base'&&!confirm('Confirm that you want to review the original quote without upgrades? This does not sign the agreement or charge you.'))return;
    const payload={token,kind,selected_ids:kind==='approve_base'?[]:[...selected],message:kind==='approve_base'?'':message.value.trim()};
    const key=JSON.stringify(payload);if(key!==lastPayload){lastPayload=key;lastId=crypto.randomUUID();}
@@ -72,6 +74,7 @@
    try{
     const r=await fetch('/api/documents?feature=proposal-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,id:lastId}),signal:AbortSignal.timeout(25000)}),j=await r.json();
     if(!r.ok||!j.id)throw Error(j.error||'Your response could not be confirmed. Try the same request again.');
+    if(kind==='options'&&j.revised_token){status.textContent='Updated proposal prepared. Opening the revised agreement…';location.replace('/customer-sign.html?token='+encodeURIComponent(j.revised_token));return;}
     state.latest=j;status.textContent=kind==='approve_base'?'Review confirmed. Continue to the separate agreement signature.':'Request recorded. Contact A-1 if you need immediate assistance.';
     lastPayload='';lastId=null;if(kind==='approve_base')message.value='';
    }catch(e){status.textContent=e.message+' No contract or payment was authorized.';}finally{busy=false;sync();}
