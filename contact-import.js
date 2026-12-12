@@ -43,7 +43,7 @@
    const conflicts=fields.filter(k=>v[k]&&by(ids[k]).value.trim()&&by(ids[k]).value.trim()!==v[k]&&by(ids[k]).value.trim()!==lastFilled[k]&&!(k==='state'&&by(ids[k]).value==='MA'));
    if(conflicts.length&&!confirm('Replace the existing details in '+conflicts.join(', ')+' with the selected contact?'))return false;
    const matches=matching(v,clients());
-   for(const k of fields){const e=by(ids[k]);if(v[k]){e.value=v[k];lastFilled[k]=v[k];e.dispatchEvent(new Event('input',{bubbles:true}));}else if(lastFilled[k]&&e.value===lastFilled[k]&&k!=='state'){e.value='';delete lastFilled[k];e.dispatchEvent(new Event('input',{bubbles:true}));}}
+   for(const k of fields){const e=by(ids[k]);if(v[k]){e.value=v[k];lastFilled[k]=v[k];e.dispatchEvent(new Event('input',{bubbles:true}));}else if(lastFilled[k]&&e.value===lastFilled[k] ){e.value='';delete lastFilled[k];e.dispatchEvent(new Event('input',{bubbles:true}));}}
    panel.replaceChildren();
    const addressNote=v.address?'':!addressSupported?' Your browser does not share contact addresses; enter the service address if needed.':' No street address was shared for this contact.';
    status.textContent=(automatic?'Contact details filled automatically.':'Contact details filled.')+addressNote+(matches.length?' Possible duplicate: '+matches.map(x=>x.name).slice(0,3).join(', ')+'.':' Review and save the client.');
