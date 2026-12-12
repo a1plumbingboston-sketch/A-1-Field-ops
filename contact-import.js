@@ -35,11 +35,11 @@
   function showContact(c){panel.replaceChildren();make('h3','Review imported contact',panel);make('p',c.name||'Unnamed contact',panel);
    const select=(label,list,format)=>{const wrap=make('label',label,panel),s=make('select',undefined,wrap);const none=make('option','Do not import',s);none.value='-1';list.forEach((v,i)=>{const o=make('option',format(v),s);o.value=String(i);});s.value=list.length?'0':'-1';return s;};
    const tel=select('Phone',c.phones,String),mail=select('Email',c.emails,String),adr=select('Address',c.addresses,a=>[a.address,a.city,a.state,a.zip,a.country].filter(Boolean).join(', ')||'Address');
-   button('Use contact details',panel,()=>{if(!active())return;const v=values(c,Number(tel.value),Number(mail.value),Number(adr.value));const matches=matching(v,clients());if(matches.length){status.textContent='Possible existing client: '+matches.map(x=>x.name).slice(0,3).join(', ')+'. Review before creating a duplicate.';if(matches.length===1&&onExisting)button('Open existing client',panel,()=>{clear();onExisting(matches[0].id);});}
+   button('Use contact details',panel,()=>{if(!active())return;const v=values(c,Number(tel.value),Number(mail.value),Number(adr.value));const matches=matching(v,clients());if(matches.length){status.textContent='Possible existing client: '+matches.map(x=>x.name).slice(0,3).join(', ')+'. Review before creating a duplicate.';}
     const conflicts=fields.filter(k=>v[k]&&by(ids[k]).value.trim()&&by(ids[k]).value.trim()!==v[k]&&!(k==='state'&&by(ids[k]).value==='MA'));
     if(conflicts.length&&!confirm('Replace the existing details in '+conflicts.join(', ')+' with the selected contact?'))return;
     for(const k of fields){if(v[k]){const e=by(ids[k]);e.value=v[k];e.dispatchEvent(new Event('input',{bubbles:true}));}}
-    cards=[];file.value='';panel.replaceChildren();status.textContent=matches.length?'Contact filled. Possible duplicate: '+matches.map(x=>x.name).slice(0,3).join(', ')+'. Check the existing client before saving.':'Contact filled. Review the details and tap Save Client & Create Quote.';});
+    cards=[];file.value='';panel.replaceChildren();status.textContent=matches.length?'Contact filled. Possible duplicate: '+matches.map(x=>x.name).slice(0,3).join(', ')+'. Check the existing client before saving.':'Contact filled. Review the details and save the client.';if(matches.length===1&&onExisting)button('Open existing client instead',panel,()=>{clear();onExisting(matches[0].id);});});
    if(cards.length>1)button('Choose another contact',panel,showList);
    button('Cancel import',panel,clear);
   }
