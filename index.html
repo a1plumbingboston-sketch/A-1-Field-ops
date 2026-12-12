@@ -211,7 +211,7 @@ const getAccessKey=()=>sessionStorage.getItem('a1_fieldops_key')||'';
 const esc=s=>(s??'').toString().replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 function setView(isSignedIn){
-  if(!isSignedIn)window.A1CustomerMessaging?.clear();
+  if(!isSignedIn){window.A1CustomerMessaging?.clear();const tools=document.getElementById('fieldToolsModal');if(tools&&tools.style.display!=='none'){document.getElementById('closeFieldTools')?.click();document.getElementById('fieldToolsBody')?.replaceChildren();}}
   const login=$('#login'), app=$('#app');
   if(login) login.style.display=isSignedIn?'none':'block';
   if(app) app.style.display=isSignedIn?'block':'none';
@@ -1370,7 +1370,7 @@ window.openDeliveryHistory=async(kind,id)=>{
  window.openEstimateVisualizer=async id=>{
   if(!id)return;
   const generation=showTool(),body=by('fieldToolsBody'),valid=()=>generation===toolGeneration&&!!getAccessKey();
-  const request=async(op,extra={})=>{const r=await fetch('/api/documents',{method:'POST',headers:{'Content-Type':'application/json','x-fieldops-key':getAccessKey()},body:JSON.stringify({action:'tools',op:'estimate-photos-'+op,estimate_id:id,...extra}),signal:AbortSignal.timeout(30000)});const j=await r.json();if(!r.ok)throw Error(j.error||'Photo request failed');return j;};
+  const request=async(op,extra={})=>{if(!valid())throw Error('Reopen the visualizer after signing in.');const r=await fetch('/api/documents',{method:'POST',headers:{'Content-Type':'application/json','x-fieldops-key':getAccessKey()},body:JSON.stringify({action:'tools',op:'estimate-photos-'+op,estimate_id:id,...extra}),signal:AbortSignal.timeout(30000)});const j=await r.json();if(!r.ok)throw Error(j.error||'Photo request failed');return j;};
   body.replaceChildren();make('div','A-1 / PROPOSAL STUDIO',body).className='eyebrow';make('h2','Project Visualizer',body);
   make('p','Upload and organize up to 20 project images. Shortlisting is for future proposal inclusion; nothing is sent or published in this release.',body).className='visualizer-note';
   const estimate=estimateCache.find(e=>e.id===id);if(estimate?.title)make('p',estimate.title,body);
