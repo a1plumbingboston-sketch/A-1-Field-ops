@@ -31,7 +31,7 @@ function customerItems(items=[]){
  const extra=privateRows.reduce((n,i)=>n+cents(i),0);
  if(privateRows.some(i=>!Number.isSafeInteger(cents(i))||cents(i)<0))throw Error('Review invalid office-only charges before sharing.');
  if(!extra)return visible;
- const eligible=visible.map((i,index)=>({i,index,amount:cents(i)})).filter(x=>x.amount>0&&Number(x.i.quantity)>0&&!/^discount$/i.test(String(x.i.description).trim()));
+ const eligible=visible.map((i,index)=>({i,index,amount:cents(i)})).filter(x=>x.amount>0&&Number(x.i.quantity)>0&&!/^discount$|^selected upgrade:/i.test(String(x.i.description).trim()));
  if(!eligible.length)throw Error('Add a priced work or materials line before including office-only costs.');
  const weight=eligible.reduce((n,x)=>n+x.amount,0);
  // Largest remainder ensures the presented line totals reconcile exactly to the original subtotal.
