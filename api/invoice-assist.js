@@ -1,3 +1,4 @@
+import {reviewProposal} from '../lib/proposal-audit.js';
 import {withinDeadline} from '../request-deadline.js';
 import {remodelInvoiceContext,remodelInvoiceRules} from '../lib/remodel-invoice.js';
 import {reviewedInvoiceWork} from '../lib/work-summary.js';
@@ -125,6 +126,7 @@ export default async function handler(req,res){
   if(req.method!=='POST')return res.status(405).json({error:'POST only'});
   try{
     if(!(await withinDeadline(verifyFieldOpsKey(String(req.headers['x-fieldops-key']||'')),15000)))return res.status(401).json({error:'Authentication required'});
+    if(req.body?.mode==='proposal_audit'){try{return res.status(200).json(await reviewProposal(req.body));}catch(e){return res.status(400).json({error:e.message});}}
     if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:'AI invoice writer is not configured'});
     try{await withinDeadline(checkAiRateLimit('invoice'),10000);}catch(e){return res.status(e.name==='TimeoutError'?503:429).json({error:e.message});}
     if(req.body?.mode==='allocate')return await allocateTotal(req,res);
