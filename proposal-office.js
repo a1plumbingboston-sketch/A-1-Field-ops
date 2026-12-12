@@ -12,12 +12,12 @@
   const edit=make('fieldset');edit.className='estimate-form';edit.style.cssText='border:0;padding:0;min-width:0';
   const duration=field('Estimated project duration',edit,details.duration,'text',140);duration.placeholder='e.g. 2–3 working days, subject to access';
   const note=field('Schedule assumptions / timing',edit,details.scheduleNote,'textarea',600);
-  make('h3','Package choices and optional upgrades',edit);make('p','The current quote is the base package. Add optional package upgrades (customer chooses one) and independent extras. Enter the full additional customer price, not your internal cost. Requests do not alter the signed quote.',edit);
+  make('h3','Package choices and optional upgrades',edit);make('p','The current quote is the base package. Add optional package upgrades (customer chooses one) and independent extras. Enter the full additional customer price, not your internal cost. Customer-confirmed pre-priced additive upgrades automatically revise an unsigned quote. Custom requests need office review. Signed quotes are never changed.',edit);
   const opts=make('div',undefined,edit),optionRows=[];
   function addOption(o={id:crypto.randomUUID(),type:'upgrade',title:'',description:'',price:''}){
    if(optionRows.length>=12)return;const card=make('section',undefined,opts);card.className='estimate-form';
    const typeLabel=make('label','Option type',card),type=make('select',undefined,typeLabel);for(const [value,label] of [['upgrade','Additional upgrade'],['package','Package upgrade (choose one)']]){const op=make('option',label,type);op.value=value;}type.value=o.type;
-   const title=field('Customer-facing name',card,o.title,'text',120),description=field('What this adds or changes',card,o.description,'textarea',600),price=field('Additional customer price ($)',card,o.price,'number');
+   const title=field('Customer-facing name',card,o.title,'text',120),description=field('Additional scope included (no replacement of existing scope)',card,o.description,'textarea',600),price=field('Additional customer price ($)',card,o.price,'number');
    const item={id:o.id,card,type,title,description,price};optionRows.push(item);button('Remove option',card,()=>{optionRows.splice(optionRows.indexOf(item),1);card.remove();});}
   for(const o of details.options)addOption(o);button('+ Add option',edit,()=>addOption());
   make('h3','Payment milestones',edit);make('p','Enter the proposed billing schedule as percentages of the base quote. The percentages must add up to 100%. Payments are not charged automatically.',edit);
@@ -37,7 +37,7 @@
     const result=await request('proposal-settings-save',{details:checked,updated_at:state.updated_at});if(!valid())return;state.updated_at=result.updated_at;savedStatus.textContent='Saved. Prepare a new proposal link to show these settings. Existing signed agreements remain unchanged.';
    }catch(e){if(valid())savedStatus.textContent=e.message;}finally{busy=false;if(valid())edit.disabled=state.locked;}
   });save.className='convert';edit.disabled=state.locked;
-  const inbox=make('section');inbox.className='estimate-form';make('h3','Customer response inbox',inbox);make('p','These are customer requests or review confirmations, not signed agreements or payment authorizations. Review the request and issue an updated estimate if needed.',inbox);
+  const inbox=make('section');inbox.className='estimate-form';make('h3','Customer response inbox',inbox);make('p','Pre-priced options revise unsigned proposals automatically. Custom requests need your review. Responses are not signatures or payment authorizations.',inbox);
   const rows=make('div',undefined,inbox);
   function renderRequests(){rows.replaceChildren();if(!state.requests?.length){make('p','No customer responses yet.',rows);return;}
    for(const r of state.requests){const card=make('article',undefined,rows);card.className='visual-photo';make('h4',({approve_base:'Base quote review confirmed',options:'Requested package / upgrades',revision:'Revision requested'})[r.kind]||'Customer request',card);make('p',(r.status==='reviewed'?'Reviewed':'New')+' · '+new Date(r.created_at).toLocaleString(),card);if(r.selections?.length)for(const o of r.selections)make('p',o.title+' · +'+P.money(o.price),card);
