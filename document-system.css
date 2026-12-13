@@ -8,3 +8,28 @@
 @media screen and (max-width:600px){.doc-modal-card{padding:10px}.doc-preview-actions{padding-right:26px}}
 
 .cd-visuals{margin:20px 0;break-inside:avoid}.cd-visuals h2{margin:0 0 12px;font-size:17px;color:#302820}.cd-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cd-visual{margin:0;border:1px solid #ded8cd;border-radius:10px;overflow:hidden;background:#faf8f4;break-inside:avoid}.cd-visual img{width:100%;height:235px;object-fit:contain;display:block;background:#eeeae2}.cd-visual figcaption{display:grid;gap:5px;padding:12px;overflow-wrap:anywhere;color:#312b25}.cd-visual figcaption b{font-size:13px;text-transform:uppercase;letter-spacing:.06em}.cd-visual figcaption span,.cd-visual figcaption small{font-size:12px;line-height:1.5}.cd-visual figcaption small{color:#685d50}@media(max-width:650px){.cd-visual-grid{grid-template-columns:1fr}.cd-visual img{height:auto;max-height:350px}}@media print{.cd-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-visual img{height:180px}.cd-visuals{break-inside:auto}}
+
+
+/* One premium A-1 document identity across print and customer records. */
+.customer-document{color:#382923;font-family:Arial,Helvetica,sans-serif;background:#fffdf9}
+.customer-document .cd-header{border-bottom:3px solid #9b7758;color:#382923;background:#fffdf9}
+.customer-document .cd-business strong,.customer-document .cd-kind h1{color:#79573d}
+.customer-document h2{color:#74553e;letter-spacing:.07em}
+.customer-document .cd-items th{background:#382923;color:#fffaf1}
+.customer-document .cd-items td,.customer-document .cd-parties{border-color:#e5d9ca}
+.customer-document .cd-totals .cd-grand{border-color:#79573d;color:#382923;background:#f4ece0;padding:7px}
+.customer-document .cd-agreement,.customer-document .cd-authorization,.customer-document .cd-footer{border-color:#cdb9a4}
+.customer-document .cd-sign-controls .primary{background:#79573d;color:#fff}
+.customer-document .cd-download{color:#79573d}
+.customer-document .cd-receipt-hero{background:#382923;color:#fffaf1;display:grid;gap:5px;border-radius:12px;margin:20px 0 16px;padding:20px;break-inside:avoid}
+.cd-receipt-hero span{font-size:11px;letter-spacing:.04em;color:#f0e1ce}
+.cd-receipt-hero strong{font-size:32px;font-weight:800;line-height:1.1;color:#fffaf1}
+.cd-receipt-card{border:1px solid #e5d9ca;background:#fffaf1;border-radius:10px;margin:14px 0;padding:14px;break-inside:avoid}
+.cd-receipt-card h2{font-size:11px;margin:0 0 10px}
+.cd-receipt-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #e5d9ca;font-size:12px;break-inside:avoid}
+.cd-receipt-row:last-child{border:0}
+.cd-receipt-row b{white-space:nowrap}
+.cd-receipt-total{background:#eee3d2;border-radius:7px;padding:10px;font-size:14px;margin-top:7px}
+.cd-receipt-note p{font-size:11px;line-height:1.5;margin:6px 0}
+@media screen and (max-width:600px){.cd-receipt .cd-header{margin:0}.cd-receipt-hero{margin:14px 0!important;padding:17px!important}.cd-receipt-card{margin:10px 0;padding:12px}.cd-receipt-row{font-size:12px}}
+@media print{.customer-document{background:#fffdf9;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cd-receipt-card{break-inside:auto}.cd-receipt-hero{break-inside:avoid}}
