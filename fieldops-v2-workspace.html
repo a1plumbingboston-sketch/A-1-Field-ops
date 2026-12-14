@@ -8,6 +8,10 @@
 </style></head><body><main class="shell"><header class="top"><img class="logo" src="/a1-logo.png" alt="A-1"><div class="brand">A-1 PLUMBING &amp; HEATING<small>BUILT ON TRUST.</small></div><span class="demo">2.0 DEVELOPMENT</span></header><div class="demobar no-print"><strong>Connected office preview.</strong> Read-only project documents. No approvals, contracts, invoices, receipts or payments are created here. Visual and AI draft requests require your explicit action; they may use API credits.</div><div class="navlinks no-print"><a href="/fieldops-v2.html">Original design model</a><a href="/">Existing FieldOps workspace</a></div>
 <section id="auth" class="panel auth no-print"><h2>Open your business workspace</h2><form id="login"><label class="field">FieldOps access key<input id="key" type="password" required autocomplete="current-password"></label><button class="primary full" type="submit">Load saved estimates</button></form><p class="status" id="auth-status" role="status"></p></section>
 <section id="workspace" hidden><section class="panel no-print"><div class="head"><div><span class="eyebrow">A-1 CLIENT SYSTEM</span><h2>Client workspace</h2></div><button id="lock" class="secondary">Lock preview</button></div><div class="toolbar"><a class="secondary link" href="/">Manage or import clients in existing FieldOps</a></div><label class="field">Find a client<input type="search" id="client-search" placeholder="Name, phone or email" autocomplete="off"></label><label class="field">Client<select id="client"><option value="">Choose a client</option></select></label><p id="client-status" class="status" role="status"></p><div id="client-profile"></div></section><section class="panel no-print"><h2>Projects &amp; documents</h2><p class="muted">Select a saved proposal or any existing invoice for this client.</p><label class="field">Saved estimate<select id="estimate"><option value="">Choose an estimate</option></select></label><label class="field" id="invoice-label" hidden>Client invoice<select id="invoice"><option value="">No invoice selected</option></select></label><p id="load-status" class="status" role="status"></p></section><nav class="tabs no-print" id="tabs" role="tablist" aria-label="Document views" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-view="proposal" role="tab" aria-selected="true">Proposal</button><button data-view="contract" role="tab" aria-selected="false">Contract</button><button data-view="invoice" role="tab" aria-selected="false">Invoice</button><button data-view="receipt" role="tab" aria-selected="false">Receipt</button></nav><div id="document" aria-live="polite"></div>
+<section class="panel no-print" id="connections-panel"><span class="eyebrow">PAYMENTS &amp; DELIVERY</span><div class="head"><h2>Connections center</h2><button class="secondary" id="check-connections">Check connections</button></div><p class="muted">Check the configuration of this deployment. A configured account is not proof of a completed payment or delivered email.</p><div id="connection-results"></div><p id="connection-status" class="status" role="status"></p>
+<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:16px"><h3>Current invoice &amp; payment request</h3><p class="muted">Current reconciled balance is separate from the preserved invoice.</p><button class="secondary full" id="check-balance" disabled>Check current balance</button><div id="balance-result"></div><label class="field">Amount to request ($)<input id="payment-amount" type="number" min=".01" step=".01" inputmode="decimal" disabled></label><button class="primary full" id="make-payment-link" disabled>Create secure Square payment link</button><div id="payment-link"></div><p id="payment-status" class="status" role="status"></p></div>
+<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:16px"><h3>Email this document</h3><p class="muted">Send the selected proposal, invoice or receipt using the existing FieldOps delivery service, only after confirming the actual recipient.</p><label class="field">Selected client email<input id="delivery-email" readonly></label><button class="primary full" id="send-document" disabled>Send selected document</button><button class="secondary full" id="delivery-history" disabled>View email and receipt activity</button><div id="delivery-results"></div><p id="delivery-status" class="status" role="status"></p></div>
+</section>
 <section class="panel studio no-print" id="visual-studio"><span class="eyebrow">SUNBURST · PRIVATE REVIEW</span><h2>Visual Studio</h2><p class="muted">Choose a saved source photo. Generated concepts remain private previews and are never added to the proposal automatically.</p><div class="toolbar"><button class="secondary" id="load-photos">Load project photos</button></div><label class="field">Source photo<select id="photo"><option value="">Choose a source photo</option></select></label><label class="field">Visualization type<select id="mode"><option value="appearance">Proposed appearance</option><option value="cutaway">Conceptual cutaway</option></select></label><div id="routing-box" hidden><label class="field">Contractor-confirmed routing<textarea id="routing" rows="3" maxlength="1800" placeholder="Describe only known routing and components."></textarea></label><label class="check"><input id="routing-confirmed" type="checkbox">I confirm the described routing is known. Unknown sections must not be invented.</label></div><label class="field">Optional visual preferences<textarea id="visual-notes" rows="2" maxlength="500" placeholder="Keep room geometry and existing surroundings unchanged."></textarea></label><label class="check"><input id="photo-consent" type="checkbox">I confirm this photo may be processed by the image provider. I understand generation may consume API credits.</label><button id="generate" class="primary full" disabled>Generate private Sunburst concept</button><p class="status" id="visual-status" role="status"></p><div id="visual-result"></div></section>
 <section class="panel studio no-print" id="walkthrough"><span class="eyebrow">AI WALKTHROUGH · DRAFT ONLY</span><h2>Walkthrough estimating</h2><p class="muted">Use the microphone on your iPhone keyboard to dictate your observations, or type your notes. Review them before requesting AI assistance. No microphone access is requested by this page.</p><label class="field">Job title<input id="walk-title" maxlength="200" placeholder="Water heater replacement"></label><label class="field">Walkthrough notes<textarea id="walk-notes" rows="6" maxlength="6000" placeholder="Describe actual conditions, what is included, equipment, material responsibility, access and testing."></textarea></label><label class="field">Your confirmed total ($)<input id="walk-total" type="number" min=".01" max="10000000" step=".01" inputmode="decimal" placeholder="2525.00"></label><label class="check"><input id="walk-consent" type="checkbox">I have reviewed these notes and want to send them to the AI provider for a draft.</label><button class="primary full" id="allocate">Draft priced tasks</button><button class="secondary full" id="polish" disabled>Review and improve wording</button><p id="walk-status" class="status" role="status"></p><div id="walk-result"></div><button class="secondary full" id="copy-draft" hidden>Copy reviewed draft</button></section>
 </section><footer class="footer">A-1 FieldOps 2.0 · Development workspace<br>Preview only — not a customer agreement or payment request.</footer></main>
@@ -22,6 +26,7 @@ const sum=(label,value)=>'<div class="total"><span>'+esc(label)+'</span><strong>
 const textBlock=t=>'<p class="doc-text">'+esc(t||'')+'</p>';
 const safePhoto=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(String(s||''))&&s.length<=3000000;
 let clients=[],clientHistory=null,clientSeq=0;
+let connections=null,currentBalance=null,connectionSeq=0,balanceSeq=0,deliverySeq=0,actionBusy=false;
 let key='',epoch=0,loadSeq=0,invoiceSeq=0,estimate=null,invoice=null,receipt=null,view='proposal',photos=[],source=null,generated=null,photoSeq=0,walkSeq=0,draft=null,visualIndex=0;
 function msg(id,text,error=false){const e=$(id);e.textContent=text;e.classList.toggle('error',error);}
 async function api(url,body,signal){if(!key)throw Error('Sign in to the preview.');const r=await fetch(url,{method:body?'POST':'GET',headers:{'x-fieldops-key':key,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:signal||AbortSignal.timeout(125000)});const j=await r.json().catch(()=>null);if(!r.ok||!j)throw Error(j?.error||'Request could not be completed.');return j;}
@@ -85,7 +90,7 @@ function populateInvoices(rows,label){
  $('invoice-label').hidden=!rows.length;
 }
 async function selectClient(){
- const id=$('client').value,n=++clientSeq;loadSeq++;invoiceSeq++;clientHistory=null;estimate=invoice=receipt=null;view='proposal';visualIndex=0;resetVisual();
+ const id=$('client').value,n=++clientSeq;loadSeq++;invoiceSeq++;clientHistory=null;estimate=invoice=receipt=null;view='proposal';visualIndex=0;resetVisual();clearConnectionSelection();
  $('client-profile').replaceChildren();$('estimate').replaceChildren();opt($('estimate'),'','Choose an estimate');populateInvoices([]);render();
  if(!uuid(id)||!clients.some(c=>c.id===id)){msg('load-status','Choose a client to view their documents.');return;}
  msg('client-status','Loading client history…');
@@ -96,35 +101,95 @@ async function selectClient(){
  }catch(e){if(n===clientSeq){msg('client-status',e.message,true);msg('load-status','Client documents unavailable.');}}
 }
 async function selectEstimate(){
- const id=$('estimate').value,n=++loadSeq,cn=clientSeq;invoiceSeq++;estimate=invoice=receipt=null;visualIndex=0;view='proposal';resetVisual();
+ const id=$('estimate').value,n=++loadSeq,cn=clientSeq;invoiceSeq++;estimate=invoice=receipt=null;visualIndex=0;view='proposal';resetVisual();clearConnectionSelection();
  const all=clientHistory?.invoices||[];populateInvoices(id?all.filter(i=>i.estimate_id===id):all);render();
  if(!uuid(id)){msg('load-status','Choose a proposal or any invoice for this client.');return;}
  if(!clientHistory?.estimates.some(e=>e.id===id))return;
  msg('load-status','Loading saved proposal…');
- try{const r=await loadDoc('estimate',id);if(n!==loadSeq||cn!==clientSeq)return;if(r.snapshot?.doc?.customer_id&&r.snapshot.doc.customer_id!==clientHistory.client.id)throw Error('Proposal does not match the selected client.');estimate=r;render();
+ try{const r=await loadDoc('estimate',id);if(n!==loadSeq||cn!==clientSeq)return;if(r.snapshot?.doc?.customer_id&&r.snapshot.doc.customer_id!==clientHistory.client.id)throw Error('Proposal does not match the selected client.');estimate=r;render();updateConnectionButtons();
  const related=await tool('v2-linked-invoices',{estimate_id:id});if(n!==loadSeq||cn!==clientSeq)return;populateInvoices(related.invoices||[]);
  msg('load-status','Saved proposal loaded. Select a linked invoice if available.');
  if((related.invoices||[]).length===1){$('invoice').value=related.invoices[0].id;await selectInvoice(false);}
  }catch(e){if(n===loadSeq&&cn===clientSeq)msg('load-status',e.message,true);}
 }
 async function selectInvoice(openView=true){
- const id=$('invoice').value,n=++invoiceSeq,projectSeq=loadSeq,cn=clientSeq;invoice=receipt=null;if(openView)view='invoice';render();
+ const id=$('invoice').value,n=++invoiceSeq,projectSeq=loadSeq,cn=clientSeq;invoice=receipt=null;clearConnectionSelection();if(openView)view='invoice';render();
  if(!uuid(id))return;
  if(!Array.from($('invoice').options).some(o=>o.value===id))return;
  try{const records=await Promise.all([loadDoc('invoice',id),loadDoc('receipt',id)]);if(n!==invoiceSeq||projectSeq!==loadSeq||cn!==clientSeq)return;
  if(records.some(r=>r.snapshot?.doc?.customer_id&&r.snapshot.doc.customer_id!==clientHistory?.client.id))throw Error('Invoice does not match the selected client.');
- [invoice,receipt]=records;render();msg('load-status','Saved invoice and receipt preview loaded.');
+ [invoice,receipt]=records;render();updateConnectionButtons();refreshBalance();msg('load-status','Saved invoice and receipt preview loaded.');
  }catch(e){if(n===invoiceSeq&&cn===clientSeq)msg('load-status',e.message,true);}
 }
 async function openWorkspace(value){
  const n=++epoch;key=value;msg('auth-status','Checking access…');
- try{const j=await tool('v2-clients-list');if(n!==epoch)return;clients=j.clients||[];clientHistory=null;$('client-search').value='';$('auth').hidden=true;$('workspace').hidden=false;$('key').value='';renderClientDirectory();render();msg('load-status',j.limited?'Showing the first 500 clients; use existing FieldOps for additional records.':'Choose a client.');}
+ try{const j=await tool('v2-clients-list');if(n!==epoch)return;clients=j.clients||[];clientHistory=null;$('client-search').value='';$('auth').hidden=true;$('workspace').hidden=false;$('key').value='';renderClientDirectory();render();refreshConnections();msg('load-status',j.limited?'Showing the first 500 clients; use existing FieldOps for additional records.':'Choose a client.');}
  catch(e){if(n===epoch){key='';msg('auth-status',e.message,true);}}
 }
 $('login').onsubmit=e=>{e.preventDefault();openWorkspace($('key').value);};
-$('lock').onclick=()=>{epoch++;clientSeq++;loadSeq++;invoiceSeq++;walkSeq++;key='';clients=[];clientHistory=null;estimate=invoice=receipt=draft=null;resetVisual();$('client').replaceChildren();$('client-search').value='';$('client-profile').replaceChildren();msg('client-status','');$('estimate').replaceChildren();$('invoice').replaceChildren();$('document').replaceChildren();$('walk-title').value='';$('walk-notes').value='';$('walk-total').value='';$('walk-consent').checked=false;$('walk-result').replaceChildren();$('copy-draft').hidden=true;$('polish').disabled=true;$('allocate').disabled=false;$('load-photos').disabled=false;msg('walk-status','');$('workspace').hidden=true;$('auth').hidden=false;msg('auth-status','Preview locked.');};
+$('lock').onclick=()=>{epoch++;clientSeq++;loadSeq++;invoiceSeq++;walkSeq++;connectionSeq++;connections=null;key='';clients=[];clientHistory=null;estimate=invoice=receipt=draft=null;resetVisual();clearConnectionSelection();$('connection-results').replaceChildren();msg('connection-status','');$('check-connections').disabled=false;$('client').replaceChildren();$('client-search').value='';$('client-profile').replaceChildren();msg('client-status','');$('estimate').replaceChildren();$('invoice').replaceChildren();$('document').replaceChildren();$('walk-title').value='';$('walk-notes').value='';$('walk-total').value='';$('walk-consent').checked=false;$('walk-result').replaceChildren();$('copy-draft').hidden=true;$('polish').disabled=true;$('allocate').disabled=false;$('load-photos').disabled=false;msg('walk-status','');$('workspace').hidden=true;$('auth').hidden=false;msg('auth-status','Preview locked.');};
 $('client-search').oninput=renderClientDirectory;$('client').onchange=selectClient;$('estimate').onchange=selectEstimate;$('invoice').onchange=()=>selectInvoice(true);
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-view],button[data-image]');if(!b)return;if(b.dataset.view){view=b.dataset.view;render();}else{visualIndex=Number(b.dataset.image);render();}});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-view],button[data-image]');if(!b)return;if(b.dataset.view){view=b.dataset.view;deliverySeq++;$('delivery-results').replaceChildren();msg('delivery-status','');render();updateConnectionButtons();}else{visualIndex=Number(b.dataset.image);render();}});
+
+const connectionLabels={not_configured:'Not configured',verified:'Verified: location and webhook',verification_failed:'Configuration check failed',configured_unverified:'Configured — delivery unverified',invalid_sender:'Invalid sender address',sender_domain_verified:'Sender domain verified — delivery untested',sender_domain_unverified:'Sender domain not verified'};
+function documentSelection(){const kind=view==='proposal'||view==='contract'?'estimate':view==='receipt'?'receipt':'invoice',id=kind==='estimate'?$('estimate').value:$('invoice').value;const record=kind==='estimate'?estimate:kind==='receipt'?receipt:invoice;return {kind,id,record,client:clientHistory?.client};}
+function updateConnectionButtons(){
+ const selected=documentSelection(),hasInvoice=!!invoice&&uuid($('invoice').value)&&!!clientHistory?.client,live=connections?.liveActions===true;
+ $('check-balance').disabled=!hasInvoice||actionBusy;
+ const due=hasInvoice&&currentBalance?.status==='due'&&!currentBalance.processingCheckout;
+ $('payment-amount').disabled=!live||!due||connections?.payment?.status!=='verified'||actionBusy;
+ $('make-payment-link').disabled=$('payment-amount').disabled;
+ $('delivery-email').value=selected.client?.email||'';
+ $('send-document').disabled=!live||!selected.record||!uuid(selected.id)||!selected.client?.email||!['sender_domain_verified','configured_unverified'].includes(connections?.email?.status)||actionBusy;
+ $('delivery-history').disabled=!selected.record||!uuid(selected.id)||actionBusy;
+}
+function clearConnectionSelection(){balanceSeq++;deliverySeq++;currentBalance=null;$('balance-result').replaceChildren();$('payment-link').replaceChildren();$('payment-amount').value='';$('delivery-results').replaceChildren();msg('payment-status','');msg('delivery-status','');updateConnectionButtons();}
+async function refreshConnections(){
+ const n=++connectionSeq,loginEpoch=epoch;$('check-connections').disabled=true;msg('connection-status','Checking this deployment without sending or charging…');
+ try{const j=await tool('v2-connections');if(n!==connectionSeq||loginEpoch!==epoch)return;connections=j;
+ $('connection-results').innerHTML=row('Deployment',j.environment==='production'?'Production':'Development preview')+row('Square',connectionLabels[j.payment?.status]||'Unverified')+row('Resend email',connectionLabels[j.email?.status]||'Unverified')+row('Receipt SMS',j.receipt?.smsConfigured?'Configured — delivery untested':'Not configured')+
+ ((j.payment?.missing||[]).length?'<p class="notice"><strong>Square settings missing</strong>'+esc(j.payment.missing.join(', '))+'</p>':'')+((j.email?.missing||[]).length?'<p class="notice"><strong>Email settings missing</strong>'+esc(j.email.missing.join(', '))+'</p>':'')+
+ (!j.liveActions?'<p class="notice"><strong>Preview safety</strong>Live payment links and customer emails are disabled here. Production uses its own credentials.</p>':'');
+ msg('connection-status','Configuration checked. No payment or email was sent.');updateConnectionButtons();
+ }catch(e){if(n===connectionSeq&&loginEpoch===epoch){connections=null;$('connection-results').replaceChildren();msg('connection-status',e.message,true);updateConnectionButtons();}}finally{if(n===connectionSeq)$('check-connections').disabled=false;}
+}
+async function refreshBalance(){
+ const id=$('invoice').value,customer=clientHistory?.client?.id,n=++balanceSeq,cn=clientSeq,seq=invoiceSeq;
+ currentBalance=null;$('payment-link').replaceChildren();$('balance-result').replaceChildren();$('payment-amount').value='';updateConnectionButtons();
+ if(!uuid(id)||!uuid(customer)||!invoice)return;msg('payment-status','Reconciling current payments…');
+ try{const j=await tool('v2-invoice-connections',{invoice_id:id,customer_id:customer});if(n!==balanceSeq||cn!==clientSeq||seq!==invoiceSeq)return;currentBalance=j;
+ $('balance-result').innerHTML=row('Account status',({due:'Balance due',settled:'Paid in full',credit:'Credit balance',pending:'Payment pending',review:'Needs reconciliation',unavailable:'Unavailable'})[j.status]||'Unavailable')+(Number.isFinite(j.balance)?row('Current net balance',money(j.balance)):'')+(j.processingCheckout?'<p class="notice">A checkout is processing. Do not request another payment until it is resolved.</p>':'');
+ if(j.status==='due'&&Number.isFinite(j.balance))$('payment-amount').value=j.balance.toFixed(2);
+ msg('payment-status','Current balance checked.');updateConnectionButtons();
+ }catch(e){if(n===balanceSeq&&cn===clientSeq&&seq===invoiceSeq){msg('payment-status',e.message,true);updateConnectionButtons();}}
+}
+$('check-connections').onclick=refreshConnections;$('check-balance').onclick=refreshBalance;
+$('make-payment-link').onclick=async()=>{
+ if($('make-payment-link').disabled||actionBusy)return;const id=$('invoice').value,customer=clientHistory?.client?.id,amount=Number($('payment-amount').value),n=balanceSeq,cn=clientSeq,seq=invoiceSeq;
+ if(!Number.isFinite(amount)||amount<=0||amount>currentBalance?.balance){msg('payment-status','Enter an amount within the verified balance.',true);return;}
+ if(!confirm('Create a secure payment request for '+money(amount)+'? This creates a link, not a charge.'))return;
+ actionBusy=true;updateConnectionButtons();msg('payment-status','Creating payment link…');
+ try{const j=await tool('v2-payment-link',{invoice_id:id,customer_id:customer,amount,confirmed:true});if(n!==balanceSeq||cn!==clientSeq||seq!==invoiceSeq)return;const url=new URL(j.payment_url);if(url.origin!==location.origin||!['/pay','/pay.html'].includes(url.pathname)||!url.searchParams.has('token'))throw Error('Unexpected payment link. Review in the existing office workspace.');
+ const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.className='secondary link full';a.textContent='Open secure payment page';$('payment-link').replaceChildren(a);const copy=document.createElement('button');copy.className='secondary full';copy.textContent='Copy payment link';copy.onclick=async()=>{try{await navigator.clipboard.writeText(url.href);msg('payment-status','Payment link copied. No charge was made.');}catch{msg('payment-status','Clipboard unavailable. Open the link to copy it.');}};$('payment-link').append(copy);msg('payment-status','Payment link created. No charge was made.');
+ }catch(e){if(n===balanceSeq&&cn===clientSeq&&seq===invoiceSeq)msg('payment-status',e.message,true);}finally{actionBusy=false;updateConnectionButtons();}
+};
+$('send-document').onclick=async()=>{
+ if($('send-document').disabled||actionBusy)return;const {kind,id,client}=documentSelection(),recipient=client?.email,n=++deliverySeq,cn=clientSeq,ls=loadSeq,is=invoiceSeq;
+ if(!confirm('Send this '+kind+' to '+recipient+'?'))return;
+ actionBusy=true;updateConnectionButtons();msg('delivery-status','Submitting to email provider…');
+ try{const j=await api('/api/send-document',{workspace_v2:true,confirmed:true,kind,id,customer_id:client.id,expected_email:recipient});if(n!==deliverySeq||cn!==clientSeq||ls!==loadSeq||is!==invoiceSeq)return;
+ if(j.sent!==true)throw Error('Email acceptance was not confirmed. Review delivery activity before retrying.');
+ msg('delivery-status','Accepted by email provider. Final delivery is not yet confirmed.'+(j.warning?' '+j.warning:''));
+ }catch(e){if(n===deliverySeq&&cn===clientSeq)msg('delivery-status',e.message+' Check delivery activity before retrying.',true);}finally{actionBusy=false;updateConnectionButtons();}
+};
+$('delivery-history').onclick=async()=>{
+ const {kind,id,record}=documentSelection(),n=++deliverySeq,cn=clientSeq,ls=loadSeq,is=invoiceSeq;if(!record||!uuid(id))return;
+ msg('delivery-status','Loading saved delivery activity…');
+ try{const j=await tool('deliveries',{kind,id});if(n!==deliverySeq||cn!==clientSeq||ls!==loadSeq||is!==invoiceSeq)return;
+ $('delivery-results').innerHTML=(j.rows||[]).length?(j.rows||[]).map(r=>row(new Date(r.created_at).toLocaleString('en-US')+' · '+(r.recipient||''),String(r.status||'unknown'))).join(''):'<p class="muted">No saved delivery attempts.</p>';msg('delivery-status','Saved provider activity loaded. Status may not be current.');
+ }catch(e){if(n===deliverySeq&&cn===clientSeq)msg('delivery-status',e.message,true);}
+};
+
 $('mode').onchange=()=>{$('routing-box').hidden=$('mode').value!=='cutaway';};
 $('load-photos').onclick=async()=>{const id=$('estimate').value;if(!uuid(id)){msg('visual-status','Choose an estimate first.',true);return;}const n=++photoSeq;source=generated=null;$('generate').disabled=true;$('visual-result').replaceChildren();$('load-photos').disabled=true;try{const list=await tool('estimate-photos-list',{estimate_id:id});if(n!==photoSeq)return;photos=list.filter(p=>['existing','problem','reference'].includes(p.category));const sel=$('photo');sel.replaceChildren();opt(sel,'','Choose a source photo');for(const p of photos)opt(sel,p.id,p.category+' · '+(p.caption||'Project photo'));msg('visual-status',photos.length?'Choose the photo to illustrate.':'No source photos saved. Add one in the existing FieldOps Visualizer.');}catch(e){if(n===photoSeq)msg('visual-status',e.message,true);}finally{$('load-photos').disabled=false;}};
 function showComparison(){const root=$('visual-result');root.replaceChildren();if(!source)return;const buttons=document.createElement('div');buttons.className='toolbar';const stage=document.createElement('div');stage.className='photo-stage';const img=document.createElement('img');img.className='photo';const caption=document.createElement('div');caption.className='caption';stage.append(img,caption);const show=after=>{const p=after&&generated?generated:source;img.src=p.image_data;img.alt=after?'Proposed concept':'Selected source photograph';caption.textContent=after?'AI-generated conceptual visualization — not a verified installation plan.':'Original selected source · '+(source.category||'photo');};for(const [label,after] of [['Today / source',false],['Proposed concept',true]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.disabled=after&&!generated;b.onclick=()=>show(after);buttons.append(b);}root.append(buttons,stage);show(!!generated);}
