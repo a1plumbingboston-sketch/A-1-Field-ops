@@ -33,3 +33,17 @@
 .cd-receipt-note p{font-size:11px;line-height:1.5;margin:6px 0}
 @media screen and (max-width:600px){.cd-receipt .cd-header{margin:0}.cd-receipt-hero{margin:14px 0!important;padding:17px!important}.cd-receipt-card{margin:10px 0;padding:12px}.cd-receipt-row{font-size:12px}}
 @media print{.customer-document{background:#fffdf9;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cd-receipt-card{break-inside:auto}.cd-receipt-hero{break-inside:avoid}}
+
+
+/* Readable service agreement, shared by online and printed documents. */
+.customer-document .cd-agreement{margin-top:20px;padding:18px 0 0;border-top:2px solid #bca58d}
+.customer-document .cd-agreement>h2{font-size:16px;letter-spacing:.02em;color:#382923;margin:0 0 14px}
+.cd-contract-clauses{columns:1!important;font-size:12px;line-height:1.55}
+.cd-contract-clause{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid #e5d9ca;break-inside:avoid}
+.cd-clause-number{font-weight:700;color:#8b6e4d;font-size:12px}
+.cd-contract-clause h3{font-size:13px;color:#382923;margin:0 0 4px;line-height:1.35}
+.cd-contract-clause p{margin:0;font-size:12px;line-height:1.55}
+.customer-document .cd-authorization{padding:16px;margin-top:18px;border:1px solid #d4c3ae;border-radius:9px;background:#f4ece0}
+.customer-document .cd-authorization>h2{font-size:13px;margin:0 0 8px}
+.customer-document .cd-authorization>p{font-size:12px;line-height:1.55}
+@media print{.customer-document .cd-agreement{break-inside:auto}.cd-contract-clauses{font-size:10pt!important}.cd-contract-clause p{font-size:10pt}.cd-contract-clause h3{font-size:11pt}.cd-contract-clause{break-inside:avoid}.customer-document .cd-authorization{break-inside:avoid}}
