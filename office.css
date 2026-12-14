@@ -1,0 +1,29 @@
+#officeNav{display:grid;grid-template-columns:repeat(4,1fr);padding:5px;gap:4px;background:#e6dbce;border-radius:13px;margin:14px 0}
+#officeNav button{font-weight:650;border:0;background:none;min-height:44px;border-radius:9px;line-height:1.15;font-size:14px;padding:6px;color:var(--accent)}
+#officeNav [aria-pressed=true]{background:var(--deep);color:white}
+#office,#quoteTax{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#office .panel,#quoteTax,#bookBody{display:grid;gap:13px;min-width:0}
+#office .panel{margin:0}
+#bookEditor{scroll-margin-top:16px;margin:14px 0}
+#office select,#office input,#quoteTax input{display:block;min-width:0;max-width:100%;width:100%;border:1px solid #d4c7ba;padding:12px 9px;font:400 16px Arial,sans-serif;color:var(--ink);border-radius:9px;background:white}
+#office label,#quoteTax label{margin:10px 0;min-width:0}
+#office p,#quoteTax p{font-size:13px;color:#6b5547}
+#office .bhero{border-radius:17px;background:linear-gradient(115deg,#302720,#563c2a);color:#fffaf3;padding:22px}
+#office .bhero h2{font-size:clamp(32px,7vw,48px);letter-spacing:-1.5px;margin:8px 0}
+#office .bhero p,#office .bhero small{color:#e9dccc}
+#office .bhero .bgrid{border-top:1px solid #ffffff35;margin-top:16px;padding-top:14px}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bgrid strong{display:block;font-size:clamp(16px,4vw,22px)}
+.bline,.bitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:9px;border-top:1px solid var(--line);padding:11px 0 4px;font-size:14px}
+.bitem small{font-size:11px;font-weight:650;color:#835a3d;text-transform:uppercase;letter-spacing:.05em}
+.bitem strong,.bline b{max-width:37vw}
+.bitem p{white-space:pre-line}
+.bactions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+#office .toolbar{margin:0}
+#office summary,#quoteTax summary{cursor:pointer;color:var(--accent);font-weight:bold;min-height:44px}
+#office .secondary,#office .primary,#quoteTax button{min-height:44px}
+#bookStatus{padding:12px 0}
+#officeNav,#office,#quoteTax{max-width:100%}
+@media(max-width:480px){#officeNav button{font-size:12px;padding:4px}#officeNav{grid-template-columns:1fr 1.25fr 1fr 1fr}.bitem h3{font-size:15px}#office .panel{padding:15px}#office .bhero{padding:18px}}
+@media print{#officeNav,#quoteTax,#office,#officeLock{display:none!important}}
+#office input,#office select,#quoteTax input{height:48px;min-height:48px;line-height:20px;padding:10px;appearance:auto}
