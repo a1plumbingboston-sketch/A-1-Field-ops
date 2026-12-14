@@ -359,6 +359,24 @@ function render(){
   $('#leads').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No leads in this view.</div>';
 }
 
+function leadMessage(l){
+  const text=String(l.message||'');
+  const plain=s=>'<div class="message" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(s)+'</div>';
+  const marker='\nJob attachment (download within 7 days)\n';
+  const pos=text.lastIndexOf(marker);
+  if(l.source!=='website'||pos<0)return plain(text);
+  try{
+    const url=new URL(text.slice(pos+marker.length));
+    const path=url.pathname.match(/^\/storage\/v1\/object\/sign\/a1-service-media\/\d{4}-\d{2}-\d{2}\/[a-f0-9-]{36}\.(jpeg|png|webp|heic|heif|mp4|quicktime)$/);
+    if(!path||url.origin!==SUPABASE_URL||url.username||url.password||!url.searchParams.get('token'))return plain(text);
+    const kind=['mp4','quicktime'].includes(path[1])?'video':'photo';
+    const expires=Date.parse(l.created_at)+7*86400000;
+    const body=plain(text.slice(0,pos));
+    if(Date.now()>=expires)return body+'<div class="meta">Job '+kind+' link expired. Request a new copy.</div>';
+    return body+'<div class="actions"><a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">Download '+kind+'</a></div><div class="meta">Private link · Save within 7 days of submission</div>';
+  }catch{return plain(text);}
+}
+
 function card(l){
   const tel=(l.phone||'').replace(/[^+\d]/g,'');
   let when='';
@@ -368,7 +386,7 @@ function card(l){
       <div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.service_type||'Service request')} • ${esc(when)}</div></div>
       <span class="status">${esc(l.status)}</span>
     </div>
-    ${l.message?`<div class="message">${esc(l.message)}</div>`:''}
+    ${l.message?leadMessage(l):''}
     <div class="meta">${esc([l.address,l.city,l.state,l.zip].filter(Boolean).join(', '))}</div>
     <textarea class="notes" id="n-${l.id}" placeholder="Internal notes">${esc(l.internal_notes||'')}</textarea>
     <div class="ai-reply-box" id="air-${l.id}" ${l.ai_reply_draft?'':'hidden'}>
