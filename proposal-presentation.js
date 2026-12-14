@@ -30,6 +30,42 @@
   const v=visuals.find(x=>x.model);if(!v||!root.A1RoomLayout)return;
   try{const model=root.A1RoomLayout.validateLayout(JSON.parse(decodeURIComponent(v.model)));const c=card(p,'Explore the layout','INTERACTIVE MODEL');const canvas=add(c,'canvas','ap-model');canvas.setAttribute('aria-label','Conceptual 3D room layout');const controls=add(c,'div','ap-model-controls');const range=(title,min,max,val)=>{const l=add(controls,'label','',title),i=add(l,'input');i.type='range';i.min=min;i.max=max;i.value=val;return i;};const angle=range('Rotate',0,360,35),tilt=range('Tilt',15,80,35);const redraw=()=>root.A1RoomLayout.drawModel(canvas,model,Number(angle.value),Number(tilt.value));angle.oninput=tilt.oninput=redraw;redraw();add(c,'p','ap-muted','Schematic only. Dimensions and fixture heights are contractor-entered; no hidden conditions are inferred.');}catch{}
  }
+
+ // Present actual recorded scope rather than inventing additional tasks or prices.
+ function scopeSections(scope,notes){
+  const out={included:[],recommended:[],before:[],excluded:[],notes:[]};
+  const headings={included:/^(?:included(?: work)?|scope(?: of work)?|what (?:we will|we'll) do)$/i,recommended:/^(?:recommend(?:ed|ations)|optional recommendations|not included recommendations)$/i,before:/^(?:before work begins|preparation|before installation)$/i,excluded:/^(?:exclusions(?: & notes)?|not included|excluded work)$/i,notes:/^(?:notes|important details)$/i};
+  for(const [source,initial] of [[scope,'included'],[notes,'notes']]){
+   let section=initial;
+   for(const raw of String(source||'').split(/\r?\n/)){
+    const line=raw.trim().replace(/^(?:[-•]\s+|\d+(?:\.\d+)*[.)]\s+)/,'');if(!line)continue;
+    const colon=line.indexOf(':'),candidate=colon>=0?line.slice(0,colon).trim():line.replace(/:$/,'').trim();
+    const key=Object.keys(headings).find(k=>headings[k].test(candidate));
+    if(key){section=key;const body=colon>=0?line.slice(colon+1).trim():'';if(body)out[section].push(body);}
+    else out[section].push(line);
+   }
+  }
+  return out;
+ }
+ function sectionList(parent,entries,numbered=false,prefix=''){
+  for(const [i,line] of entries.entries()){
+   const row=add(parent,'div',numbered?'ap-work-row':'ap-explain-row');
+   if(numbered)add(row,'span','ap-work-number',prefix+(i+1));
+   const body=add(row,'div','ap-work-copy');
+   const colon=line.indexOf(':');
+   if(colon>0&&colon<95){add(body,'strong','',line.slice(0,colon));add(body,'p','',line.slice(colon+1).trim());}
+   else add(body,'p','',line);
+  }
+ }
+ function isGeneric(item){return /^(?:labor\s*[—–-]\s*estimated technician-hours|materials and equipment)(?:\b|$)/i.test(item.name);}
+ function priceLine(parent,item,i){
+  const row=add(parent,'div','ap-work-row ap-priced-row');add(row,'span','ap-work-number','1.'+(i+1));
+  const detail=add(row,'div','ap-work-copy');const colon=item.name.indexOf(':');
+  if(colon>0&&colon<95){add(detail,'strong','',item.name.slice(0,colon));add(detail,'p','',item.name.slice(colon+1).trim());}else add(detail,'strong','',item.name);
+  if(item.qty&&Number(item.qty)!==1)add(detail,'small','ap-muted','Quantity: '+item.qty);
+  add(row,'strong','ap-work-price',item.amount);
+ }
+
  function mount(host,snapshot,{signed=false,office=false,onShare,onEditVisuals,onEditSettings,onPrint,downloadUrl}={}){
   const original=host.querySelector('.customer-document');if(!original)return false;
   const v=snapshotView(snapshot,original);if(!Number.isFinite(v.total)||v.total<0)return false;
@@ -40,16 +76,25 @@
   const stats=add(layout,'div','ap-stats');
   for(const [name,value] of [['Project investment',money(v.total)],['Estimated on site',v.plan?.duration||'To be confirmed'],['Proposal',v.number?'#'+v.number:'Estimate']]){const stat=add(stats,'div');add(stat,'span','',name);add(stat,'strong','',value);}
   const intro=add(layout,'section','ap-intro');add(intro,'span','ap-overline','PREPARED FOR YOUR PROPERTY');add(intro,'h1','',v.title);if(v.address)add(intro,'p','ap-address',v.address);if(v.name)add(intro,'p','ap-muted','Prepared for '+v.name);add(intro,'p','ap-muted','Valid through: '+v.valid);
-  const journey=add(layout,'section','ap-card ap-journey');add(journey,'h2','','Your next steps');const stages=add(journey,'div','ap-steps');for(const [i,t] of ['Review proposal','Sign agreement','Arrange payment'].entries()){const e=add(stages,'div');add(e,'span','ap-step-number',signed&&i<2?'✓':String(i+1));add(e,'strong','',t);}const ctas=add(journey,'div','ap-cta');
+  const journey=add(layout,'section','ap-card ap-journey');add(journey,'h2','','Your next steps');const stages=add(journey,'div','ap-steps');for(const [i,t] of ['Review proposal','Sign your agreement','Arrange payment'].entries()){const e=add(stages,'div');add(e,'span','ap-step-number',signed&&i<2?'✓':String(i+1));add(e,'strong','',t);add(e,'small','ap-muted',['Review the included work, pricing and any exclusions.','Confirm the scope and sign the agreement when ready.','Follow the agreed payment terms and coordinate scheduling.'][i]);}const ctas=add(journey,'div','ap-cta');
   let agreement;
   const reveal=()=>{agreement.open=true;agreement.scrollIntoView({behavior:'smooth',block:'start'});};
   if(office){if(onShare)button(ctas,'Open / share customer proposal',onShare,'ap-primary');if(onEditVisuals)button(ctas,'Manage project visuals',onEditVisuals,'ap-secondary');if(onEditSettings)button(ctas,'Options & milestones',onEditSettings,'ap-secondary');}else{button(ctas,signed?'View signed agreement':'Review scope & agreement',reveal,'ap-primary');const call=add(ctas,'a','ap-secondary','Questions? Call A-1');call.href='tel:3392244517';}
-  const scope=card(layout,'What we will do','PROJECT SCOPE');add(scope,'p','ap-scope',v.scope||'See the itemized scope below.');
-  const investment=card(layout,'Your project investment','ITEMIZED PROPOSAL');const list=add(investment,'div','ap-line-items');v.items.forEach((item,i)=>{const row=add(list,'div','ap-line');add(row,'span','ap-line-index',String(i+1).padStart(2,'0'));add(row,'span','ap-line-name',item.name);add(row,'strong','',item.amount);});const total=add(investment,'div','ap-total');add(total,'span','','Total project price');add(total,'strong','',money(v.total));
+  const sections=scopeSections(v.scope,v.notes);
+  modelViewer(layout,v.visuals);
+  const investment=card(layout,'Final proposal','SELECTED SCOPE');
+  const headline=add(investment,'div','ap-proposal-price');add(headline,'strong','',money(v.total));add(headline,'span','','Total project price');if(v.plan?.duration)add(headline,'small','','Estimated '+v.plan.duration+' on site');
+  const generic=v.items.length>0&&v.items.every(isGeneric);
+  const list=add(investment,'div','ap-work-list');
+  if(sections.included.length){add(list,'h3','','What is included');sectionList(list,sections.included,true,'1.');}
+  if(v.items.length){const pricing=add(investment,'details','ap-price-detail');add(pricing,'summary','',generic?'View itemized pricing':'View priced tasks');for(const [i,item] of v.items.entries())priceLine(pricing,item,i);if(!generic)pricing.open=true;}
+  const total=add(investment,'div','ap-total');add(total,'span','','Total project price');add(total,'strong','',money(v.total));
+  if(!office)button(investment,signed?'View signed agreement':'Review and approve proposal',()=>{if(options){options.scrollIntoView({behavior:'smooth',block:'start'});}else reveal();},'ap-primary');
   if(v.plan?.milestones?.length){const schedule=card(layout,'Payment schedule','PROJECT MILESTONES');for(const m of root.A1ProposalPortal.amounts(v.plan,v.total)){const row=add(schedule,'div','ap-line');add(row,'span','ap-line-index',m.percent+'%');const text=add(row,'div','ap-line-name');add(text,'strong','',m.title);add(text,'p','ap-muted',m.trigger);add(row,'strong','',money(m.amount));}add(schedule,'p','ap-muted','Payment is arranged separately. No payment is charged by reviewing a proposal.');}
   if(options){options.classList.add('ap-embedded-panel');layout.append(options);}else if(office&&v.plan?.options?.length){const upgrades=card(layout,'Available upgrades','OPTIONAL WORK');for(const o of v.plan.options){const row=add(upgrades,'div','ap-line');const text=add(row,'div','ap-line-name');add(text,'strong','',o.title);add(text,'p','ap-muted',o.description);add(row,'strong','','+'+money(o.price));}}
-  modelViewer(layout,v.visuals);
-  if(v.notes){const notes=card(layout,'Exclusions & notes','IMPORTANT DETAILS');add(notes,'p','ap-scope',v.notes);}
+  if(sections.recommended.length){const rec=card(layout,'Recommended','NOT INCLUDED IN THE PRICE');sectionList(rec,sections.recommended,true,'R');}
+  if(sections.before.length){const before=card(layout,'Before work begins','PROJECT PREPARATION');sectionList(before,sections.before);}
+  if(sections.excluded.length||sections.notes.length){const notes=card(layout,'Exclusions & notes','IMPORTANT DETAILS');sectionList(notes,[...sections.excluded,...sections.notes]);}
   if(tracker){tracker.classList.add('ap-embedded-panel');layout.append(tracker);}
   const documents=card(layout,'Documents & agreement','PROJECT RECORDS');add(documents,'p','ap-muted','Review the complete itemized agreement, terms and signature record.');const actions=add(documents,'div','ap-cta');button(actions,'View full agreement',reveal,'ap-secondary');if(onPrint)button(actions,'Print / Save PDF',onPrint,'ap-secondary');if(downloadUrl){const a=add(actions,'a','ap-secondary','Download PDF');a.href=downloadUrl;}
   agreement=add(layout,'details','ap-agreement');add(agreement,'summary','','Full agreement & signature');agreement.append(original);
@@ -85,5 +130,5 @@
   page.addEventListener('click',e=>{if(e.target.closest('a[href="#signature-slot"]'))agreement.open=true;});if(location.hash==='#signature-slot')agreement.open=true;
   return true;
  }
- root.A1ProposalPresentation={mount,mountInvoice,snapshotView};
+ root.A1ProposalPresentation={mount,mountInvoice,snapshotView,scopeSections};
 })(globalThis);
