@@ -34,7 +34,7 @@
  // Present actual recorded scope rather than inventing additional tasks or prices.
  function scopeSections(scope,notes){
   const out={included:[],recommended:[],before:[],excluded:[],notes:[]};
-  const headings={included:/^(?:included(?: work)?|scope(?: of work)?|what (?:we will|we'll) do)$/i,recommended:/^(?:recommend(?:ed|ations)|optional recommendations|not included recommendations)$/i,before:/^(?:before work begins|preparation|before installation)$/i,excluded:/^(?:exclusions(?: & notes)?|not included|excluded work)$/i,notes:/^(?:notes|important details)$/i};
+  const headings={included:/^(?:included(?: work)?|scope(?: of work)?|what (?:we will|we'll) do|work performed|work billed|service details|work summary)$/i,recommended:/^(?:recommend(?:ed|ations)|optional recommendations|not included recommendations|recommended follow-up|follow-up recommendations)$/i,before:/^(?:before work begins|preparation|before installation)$/i,excluded:/^(?:exclusions(?: & notes)?|not included|excluded work|outstanding work|remaining work)$/i,notes:/^(?:notes|important details)$/i};
   for(const [source,initial] of [[scope,'included'],[notes,'notes']]){
    let section=initial;
    for(const raw of String(source||'').split(/\r?\n/)){
@@ -119,11 +119,11 @@
   const reveal=()=>{agreement.open=true;agreement.scrollIntoView({behavior:'smooth',block:'start'});};
   if(current){current.classList.add('ap-embedded-panel');page.append(current);}
   else if(balance){const account=card(page,'Payment summary at issue','INVOICE RECORD');const amt=add(account,'div','ap-total');add(amt,'span','',balance.label);add(amt,'strong','',balance.value);add(account,'p','ap-muted','This is the balance shown on the issued invoice, not a live payment-status check.');}
-  const scope=card(page,'Service details','SCOPE OF WORK');add(scope,'p','ap-scope',v.scope||'See itemized charges.');
+  const sections=scopeSections(v.scope,v.notes);const scope=card(page,'Work covered by this invoice','SERVICE DETAILS');add(scope,'p','ap-muted','The following describes the work billed on this invoice. Any remaining work or recommendations are identified separately when recorded.');sectionList(scope,sections.included.length?sections.included:['See the itemized charges below.'],true,'1.');
   if(v.visuals.length)visualHero(page,v.visuals);
-  const charges=card(page,'Itemized charges','INVOICE BREAKDOWN');for(const [i,item] of v.items.entries()){const row=add(charges,'div','ap-line');add(row,'span','ap-line-index',String(i+1).padStart(2,'0'));const text=add(row,'div','ap-line-name');add(text,'strong','',item.name);add(text,'p','ap-muted','Qty '+item.qty+' · '+item.unit+' each');add(row,'strong','',item.amount);}
+  const charges=card(page,'Itemized charges','INVOICE BREAKDOWN');for(const [i,item] of v.items.entries())priceLine(charges,item,i);
   for(const t of totals){const row=add(charges,'div',t.label==='Total'?'ap-total':'ap-line');if(t.label==='Total'){add(row,'span','',t.label);add(row,'strong','',t.value);}else{add(row,'span','ap-line-index','');add(row,'span','ap-line-name',t.label);add(row,'strong','',t.value);}}
-  if(v.notes){const notes=card(page,'Additional notes','SERVICE NOTES');add(notes,'p','ap-scope',v.notes);}
+  if(sections.recommended.length){const rec=card(page,'Recommended follow-up','NOT INCLUDED IN THIS INVOICE');sectionList(rec,sections.recommended);}if(sections.before.length){const prep=card(page,'Preparation and access','SERVICE DETAILS');sectionList(prep,sections.before);}if(sections.excluded.length||sections.notes.length){const notes=card(page,'Outstanding work, exclusions & notes','IMPORTANT DETAILS');sectionList(notes,[...sections.excluded,...sections.notes]);}
   const actions=card(page,'Invoice & records','DOCUMENTS');add(actions,'p','ap-muted','The original issued document, payment terms and signature are preserved.');const controls=add(actions,'div','ap-cta');
   button(controls,signed?'View signed invoice':'Review full invoice & signature',reveal,'ap-primary');if(office&&onShare)button(controls,'Open / share invoice',onShare,'ap-secondary');if(onPrint)button(controls,'Print / Save PDF',onPrint,'ap-secondary');if(downloadUrl){const a=add(controls,'a','ap-secondary','Download signed PDF');a.href=downloadUrl;}const call=add(controls,'a','ap-secondary','Questions? Call A-1');call.href='tel:3392244517';
   agreement=add(page,'details','ap-agreement');add(agreement,'summary','','Full issued invoice, terms & signature');if(notice){notice.classList.add('ap-embedded-panel');agreement.append(notice);}agreement.append(original);host.prepend(page);
