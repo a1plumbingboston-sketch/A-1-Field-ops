@@ -47,3 +47,15 @@
 .customer-document .cd-authorization>h2{font-size:13px;margin:0 0 8px}
 .customer-document .cd-authorization>p{font-size:12px;line-height:1.55}
 @media print{.customer-document .cd-agreement{break-inside:auto}.cd-contract-clauses{font-size:10pt!important}.cd-contract-clause p{font-size:10pt}.cd-contract-clause h3{font-size:11pt}.cd-contract-clause{break-inside:avoid}.customer-document .cd-authorization{break-inside:avoid}}
+
+/* Quote discount presentation; no changes to persisted accounting rows. */
+.cd-discount-price{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:normal}
+.cd-original-price{font-size:.82em;color:#77685e;text-decoration:line-through;text-decoration-color:#b42331;white-space:nowrap}
+.cd-net-price{font-weight:800;white-space:nowrap}
+.cd-discount-amount{font-size:.78em;line-height:1.25;color:#a61f2d;background:#fde9e9;border:1px solid #f4c3c7;border-radius:5px;padding:2px 5px;font-weight:700;white-space:nowrap}
+.cd-discount-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fde9e9!important;color:#a61f2d!important;border:1px solid #f4c3c7;border-radius:8px;padding:8px 10px!important;font-weight:700;break-inside:avoid}
+.cd-discount-summary .cd-savings-amount{font-weight:800;color:inherit}
+#opsDraftPreview .cd-original-price{color:#d7c9bd;text-decoration-color:#ff9da7}
+#opsDraftPreview .cd-discount-summary{margin-top:10px}
+#estimateDetail .cd-discount-summary{margin:12px 0}
+@media(max-width:450px){.cd-discount-amount{font-size:.73em;padding:2px 3px}.customer-document .cd-items td{padding-left:3px;padding-right:3px}}

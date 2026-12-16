@@ -26,3 +26,10 @@
 .ap-card>.ap-primary{display:block;width:100%;margin-top:14px}
 .ap-steps>div>small{font-size:11px!important;line-height:1.4}
 @media(max-width:520px){.ap-proposal-price{grid-template-columns:1fr;gap:4px}.ap-work-row{grid-template-columns:26px minmax(0,1fr);gap:9px}.ap-priced-row{grid-template-columns:26px minmax(0,1fr) auto}.ap-work-copy>p,.ap-work-copy>strong,.ap-work-price{font-size:13px}.ap-steps{grid-template-columns:1fr;gap:0}.ap-steps>div{display:grid;grid-template-columns:30px minmax(0,1fr);padding:12px 0;border-bottom:1px solid #e8ded0;gap:3px 10px}.ap-steps>div>small{grid-column:2;margin-top:0!important}.ap-step-number{grid-row:span 2}}
+
+/* Savings stay distinct from the neutral brand palette. */
+.ap-discount-price{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
+.ap-original-price{font-size:11px;color:#75665c;text-decoration-color:#b42331}
+.ap-save-chip,.ap-project-savings{color:#a61f2d;background:#fde9e9;border:1px solid #f4c3c7;border-radius:7px;padding:4px 7px;font-size:11px;font-weight:800;white-space:nowrap}
+.ap-project-savings{justify-self:start;font-size:13px;margin-top:4px}
+@media(max-width:420px){.ap-priced-row{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}.ap-save-chip{font-size:10px;padding:3px 5px}}

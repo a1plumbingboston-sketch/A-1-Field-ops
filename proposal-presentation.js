@@ -8,10 +8,10 @@
  function snapshotView(snapshot,docEl){
   const d=snapshot.doc||{},P=root.A1ProposalPortal;
   const plan=P?.capture(snapshot.html)||null;
-  const items=[...docEl.querySelectorAll(':scope > table.cd-items tbody tr')].map(tr=>{const cells=[...tr.cells].map(c=>c.textContent.trim());return {name:cells[0],qty:cells[1],unit:cells[2],amount:cells[3]};}).filter(x=>x.name&&x.amount);
+  const items=[...docEl.querySelectorAll(':scope > table.cd-items tbody tr')].map(tr=>{const cells=[...tr.cells].map(c=>c.textContent.trim());return {name:cells[0],qty:cells[1],unit:cells[2],amount:tr.querySelector('.cd-net-price')?.textContent.trim()||cells[3],original:tr.querySelector('.cd-original-price')?.textContent.trim()||'',savings:tr.querySelector('.cd-discount-amount')?.textContent.trim()||''};}).filter(x=>x.name&&x.amount);
   const scopes=[...docEl.querySelectorAll('.cd-summary .cd-scope')].map(e=>e.textContent.trim());
   const visuals=[...docEl.querySelectorAll('.cd-visual')].map(e=>({category:e.dataset.a1Visual,src:e.querySelector('img')?.getAttribute('src'),label:e.querySelector('figcaption b')?.textContent,caption:e.querySelector('figcaption span')?.textContent,notice:e.querySelector('figcaption small')?.textContent,model:e.dataset.roomModel})).filter(v=>safePhoto(v.src));
-  return {title:d.title||'Your plumbing project',number:d.estimate_number||'',total:Number(d.total||0),valid:d.valid_until||'30 days from issue',address:snapshot.job?.address||[snapshot.customer?.address,snapshot.customer?.city,snapshot.customer?.state,snapshot.customer?.zip].filter(Boolean).join(', '),name:snapshot.customer?.name||'',scope:scopes[0]||d.description||'',notes:scopes[1]||'',items,visuals,plan};
+  return {title:d.title||'Your plumbing project',number:d.estimate_number||'',total:Number(d.total||0),valid:d.valid_until||'30 days from issue',address:snapshot.job?.address||[snapshot.customer?.address,snapshot.customer?.city,snapshot.customer?.state,snapshot.customer?.zip].filter(Boolean).join(', '),name:snapshot.customer?.name||'',scope:scopes[0]||d.description||'',notes:scopes[1]||'',items,visuals,plan,savings:docEl.querySelector('.cd-savings-amount')?.textContent.trim()||''};
  }
  function visualHero(p,visuals){
   const media=add(p,'div','ap-media');
@@ -63,7 +63,7 @@
   const detail=add(row,'div','ap-work-copy');const colon=item.name.indexOf(':');
   if(colon>0&&colon<95){add(detail,'strong','',item.name.slice(0,colon));add(detail,'p','',item.name.slice(colon+1).trim());}else add(detail,'strong','',item.name);
   if(item.qty&&Number(item.qty)!==1)add(detail,'small','ap-muted','Quantity: '+item.qty);
-  add(row,'strong','ap-work-price',item.amount);
+  if(item.savings){const p=add(row,'div','ap-work-price ap-discount-price');add(p,'s','ap-original-price',item.original);add(p,'strong','',item.amount);add(p,'span','ap-save-chip',item.savings);}else add(row,'strong','ap-work-price',item.amount);
  }
 
  function mount(host,snapshot,{signed=false,office=false,onShare,onEditVisuals,onEditSettings,onPrint,downloadUrl}={}){
@@ -83,7 +83,7 @@
   const sections=scopeSections(v.scope,v.notes);
   modelViewer(layout,v.visuals);
   const investment=card(layout,'Final proposal','SELECTED SCOPE');
-  const headline=add(investment,'div','ap-proposal-price');add(headline,'strong','',money(v.total));add(headline,'span','','Total project price');if(v.plan?.duration)add(headline,'small','','Estimated '+v.plan.duration+' on site');
+  const headline=add(investment,'div','ap-proposal-price');add(headline,'strong','',money(v.total));add(headline,'span','','Total project price');if(v.savings)add(headline,'small','ap-project-savings','Project savings '+v.savings);if(v.plan?.duration)add(headline,'small','','Estimated '+v.plan.duration+' on site');
   const generic=v.items.length>0&&v.items.every(isGeneric);
   const list=add(investment,'div','ap-work-list');
   if(sections.included.length){add(list,'h3','','What is included');sectionList(list,sections.included,true,'1.');}
