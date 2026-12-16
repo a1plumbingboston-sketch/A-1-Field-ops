@@ -80,3 +80,31 @@
  .ap-print-invoice .customer-document{padding:8px 10px}
  .a1-proposal-page.ap-print-invoice{padding:0!important}
 }
+
+/* Proposal totals and savings use the same customer-safe pricing as the issued agreement. */
+.ap-project-discount{background:#fde9e9!important;color:#a61f2d!important;border:1px solid #f4c3c7;font-weight:700}
+.ap-price-detail>h3{font-size:14px;color:#79573d;margin:0 0 4px}
+@media print{
+ .ap-print-proposal .ap-proposal-price{margin:6px 0 8px;padding:9px 0;break-inside:avoid}
+ .ap-print-proposal .ap-proposal-price>strong{font-size:30px}
+ .ap-print-proposal .ap-price-detail{margin:10px 0 5px;padding-top:6px}
+ .ap-print-proposal .ap-price-detail>h3,.ap-print-proposal .ap-work-list h3{break-after:avoid}
+ .ap-print-proposal .ap-project-savings,.ap-print-proposal .ap-save-chip{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .ap-print-proposal .ap-project-discount strong{font-size:17px}
+ .ap-print-proposal .cd-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ap-print-proposal .cd-visual{break-inside:avoid}
+ .ap-print-proposal .cd-visual img{height:170px;object-fit:contain}
+ .ap-print-proposal .cd-visual figcaption{padding:8px}
+}
+@media print{
+ .ap-print-proposal .ap-issued-document{break-before:page}
+ .ap-print-proposal .customer-document .cd-contract-clauses{columns:auto!important}
+ .ap-print-proposal .customer-document .cd-contract-clause{display:block;position:relative;padding:5px 0 5px 40px;break-inside:avoid;page-break-inside:avoid}
+ .ap-print-proposal .customer-document .cd-clause-number{position:absolute;left:0;top:5px}
+ .ap-print-proposal .customer-document .cd-contract-clause p{font-size:9pt;line-height:1.35}
+ .ap-print-proposal .customer-document .cd-contract-clause h3{font-size:10pt;margin:0 0 3px}
+ .ap-print-proposal .customer-document .cd-agreement>h2{break-after:avoid;margin-bottom:8px}
+ .ap-print-proposal .customer-document .cd-authorization{margin-top:10px;padding:12px}
+ .ap-print-proposal .customer-document .cd-authorization>p{font-size:10px}
+ .ap-print-proposal .customer-document .cd-sign-line{padding-top:10px}
+}
