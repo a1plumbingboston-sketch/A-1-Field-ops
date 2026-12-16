@@ -140,7 +140,20 @@
     },
     "api/documents.js": {
       "maxDuration": 300,
-      "supportsCancellation": true
+      "supportsCancellation": true,
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    },
+    "api/send-document.js": {
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**",
+      "maxDuration": 60
+    },
+    "api/sign-invoice.js": {
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**",
+      "maxDuration": 60
+    },
+    "api/signing-session.js": {
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**",
+      "maxDuration": 60
     }
   }
 }
