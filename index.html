@@ -1,15 +1,15 @@
 <!doctype html>
 <html>
 <head>
-  <meta name="fieldops-release" content="31.9.3">
-  <script src="/app-updates.js?v=31.9.3" defer></script>
+  <meta name="fieldops-release" content="31.9.4">
+  <script src="/app-updates.js?v=31.9.4" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0b0e">
   <title>A-1 FieldOps</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="/a1-logo.png">
-  <link rel="stylesheet" href="styles.css?v=31.9.3">
+  <link rel="stylesheet" href="styles.css?v=31.9.4">
 
 <style>
 .ai-estimator h2{margin:.15rem 0 .5rem}.ai-panel{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;background:rgba(255,255,255,.04);white-space:normal}.ai-panel h3{margin:.1rem 0 .5rem}.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ai-stat{padding:10px;border-radius:12px;background:rgba(255,255,255,.05)}.ai-stat b{display:block;font-size:1.05rem}.ai-note{font-size:.9rem;opacity:.8;line-height:1.4}.ai-sources a{display:block;margin:.35rem 0}.ai-estimator textarea{min-height:110px}.ai-estimator .job-toolbar{flex-wrap:wrap}.ai-estimator .job-toolbar button{flex:1;min-width:150px}
@@ -31,16 +31,16 @@
 @media(max-width:600px){#estimateForm .entry-grid{grid-template-columns:1fr}}
 </style>
 
-<style id="a1-brand-v31.9.3">.a1-app-logo{height:42px;width:auto;object-fit:contain}.login .a1-login-logo{width:min(320px,90%);height:auto;margin:0 auto 12px}.login>.logo{display:none}</style>
-<link rel="stylesheet" href="document-system.css?v=31.9.3"><script src="document-system.js?v=31.9.3"></script>
-<link rel="stylesheet" href="warm-premium.css?v=31.9.3"><link rel="stylesheet" href="/finance-workspace.css?v=31.9.3">
-<script type="module" src="/finance-workspace.js?v=31.9.3"></script>
-<script type="module" src="/estimate-labor.js?v=31.9.3"></script>
-<script type="module" src="/estimate-request.js?v=31.9.3"></script>
-<script type="module" src="/ai-request.js?v=31.9.3"></script>
-<link rel="stylesheet" href="/task-estimator.css?v=31.9.3"><script type="module" src="/task-estimator.js?v=31.9.3"></script><script type="module" src="/labor-rate-settings.js?v=31.9.3"></script>
-<script type="module" src="/receipt-preferences.js?v=31.9.3"></script>
-<link rel="stylesheet" href="/customer-messaging.css?v=31.9.3"><script type="module" src="/customer-messaging.js?v=31.9.3"></script><script src="/hourly-proposal.js?v=31.9.3"></script><style id="ops-owner-workspace">:root{--warm-bg:#f5f0e8;--warm-paper:#fffdf8;--warm-ink:#382d26;--warm-muted:#756b60;--warm-line:#ded6c9;--warm-red:#76523c}
+<style id="a1-brand-v31.9.4">.a1-app-logo{height:42px;width:auto;object-fit:contain}.login .a1-login-logo{width:min(320px,90%);height:auto;margin:0 auto 12px}.login>.logo{display:none}</style>
+<link rel="stylesheet" href="document-system.css?v=31.9.4"><script src="document-system.js?v=31.9.4"></script><script src="customer-locations.js?v=31.9.4"></script>
+<link rel="stylesheet" href="warm-premium.css?v=31.9.4"><link rel="stylesheet" href="/finance-workspace.css?v=31.9.4">
+<script type="module" src="/finance-workspace.js?v=31.9.4"></script>
+<script type="module" src="/estimate-labor.js?v=31.9.4"></script>
+<script type="module" src="/estimate-request.js?v=31.9.4"></script>
+<script type="module" src="/ai-request.js?v=31.9.4"></script>
+<link rel="stylesheet" href="/task-estimator.css?v=31.9.4"><script type="module" src="/task-estimator.js?v=31.9.4"></script><script type="module" src="/labor-rate-settings.js?v=31.9.4"></script>
+<script type="module" src="/receipt-preferences.js?v=31.9.4"></script>
+<link rel="stylesheet" href="/customer-messaging.css?v=31.9.4"><script type="module" src="/customer-messaging.js?v=31.9.4"></script><script src="/hourly-proposal.js?v=31.9.4"></script><style id="ops-owner-workspace">:root{--warm-bg:#f5f0e8;--warm-paper:#fffdf8;--warm-ink:#382d26;--warm-muted:#756b60;--warm-line:#ded6c9;--warm-red:#76523c}
 #app>header{background:#362b25;color:#fff8ed;border:0;padding:16px 22px}#app>header small{color:#dfcbb6}#app>header button{background:#514237;color:#fff8ed;border:1px solid #725d4d}#app>header .a1-app-logo{background:#fff;border-radius:7px;padding:4px}
 #app>main{max-width:1200px;padding:24px 20px 110px}#app[data-section=home] .hero{display:none}#moneyToday{background:transparent!important;border:0!important;padding:0!important}
 .ops-banner{padding:26px;background:#382c25;color:#fff8ed;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.ops-banner .eyebrow{color:#e0bf98;letter-spacing:.1em}.ops-banner p{color:#dbcbb8}.ops-banner button{background:#e1bf96;color:#382c25;border-color:#e1bf96}
@@ -60,11 +60,11 @@
 .visualizer-entry{background:#fff8ed;border:1px solid #d7c6ad;padding:16px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}.visualizer-entry h3{margin:0 0 4px}.visualizer-entry p{margin:0;color:#756b60;font-size:13px}.visualizer-entry button{flex-shrink:0}
 .visual-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual-photo{min-width:0;border:1px solid #ded6c9;background:#fffdf8;border-radius:12px;padding:12px;display:grid;gap:7px}.visual-photo h4{margin:0}.visual-photo p{margin:0;overflow-wrap:anywhere}.visual-photo img,.visual-upload-preview img{width:100%;max-height:340px;object-fit:contain;background:#eee6da;border-radius:8px}.visual-photo button{margin:0;min-height:40px}.visual-chip{font-size:12px;font-weight:700;color:#79563c}.visual-upload-preview{display:grid;gap:8px}.visual-gallery .visual-label{color:#75513c;font-size:12px}.visualizer-note{background:#f1e8da;border-radius:10px;padding:12px;font-size:13px}
 @media(max-width:600px){.visualizer-entry{align-items:stretch;flex-direction:column}.visual-gallery{grid-template-columns:1fr}}
-</style><script src="/photo-annotations.js"></script><script src="/room-layout.js"></script><script src="/proposal-portal.js"></script><script src="/proposal-office.js"></script><link rel="stylesheet" href="/proposal-presentation.css"><script src="/proposal-presentation.js"></script><script src="/contact-import.js"></script><style>#contactImport[hidden],#contactImport [hidden]{display:none!important}#contactImport{display:grid;gap:10px}#contactImport h3,#contactImport p{margin:0}#contactImport details{font-size:13px;line-height:1.5}#contactImport details p{padding-top:8px}.contact-import-panel{display:grid;gap:10px;min-width:0}.contact-import-panel>div{display:grid;gap:6px;max-height:280px;overflow:auto}.contact-import-panel button{white-space:normal;min-height:44px;overflow-wrap:anywhere}.contact-import-panel select{width:100%;min-width:0;max-width:100%}</style></head>
+</style><script src="/photo-annotations.js"></script><script src="/room-layout.js"></script><script src="/proposal-portal.js"></script><script src="/proposal-office.js"></script><link rel="stylesheet" href="/proposal-presentation.css"><script src="/proposal-presentation.js"></script><script src="/contact-import.js"></script><style>#contactImport[hidden],#contactImport [hidden]{display:none!important}#contactImport{display:grid;gap:10px}#contactImport h3,#contactImport p{margin:0}#contactImport details{font-size:13px;line-height:1.5}#contactImport details p{padding-top:8px}.contact-import-panel{display:grid;gap:10px;min-width:0}.contact-import-panel>div{display:grid;gap:6px;max-height:280px;overflow:auto}.contact-import-panel button{white-space:normal;min-height:44px;overflow-wrap:anywhere}.contact-import-panel select{width:100%;min-width:0;max-width:100%}</style><style>.property-profile{border:1px solid var(--warm-border,#d9cbbc);border-radius:12px;padding:14px;margin-top:12px}.property-profile h3,.property-profile p{margin:0 0 8px}.property-profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.property-primary{background:#d9ebdf;color:#245d36;border-radius:12px;padding:3px 8px;font-size:.7rem;vertical-align:middle}.property-profile details{border-top:1px solid #cbbfaf;padding-top:10px}.property-profile summary{cursor:pointer;font-weight:700}.property-history-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d9cbbc}.property-notes{white-space:pre-wrap;overflow-wrap:anywhere}.property-form{margin:12px 0}.property-form textarea{min-height:80px}.property-form .item-grid{grid-template-columns:1fr 1fr 1fr}@media(max-width:480px){.property-form .item-grid{grid-template-columns:1fr}.property-profile-actions button{flex:1}}</style></head>
 <body>
   <div id="login" class="login">
     <img class="a1-login-logo" src="a1-logo.png" alt="A-1 Plumbing & Heating">
-    <h1>FieldOps <small style="font-size:12px">v31.9.3</small></h1>
+    <h1>FieldOps <small style="font-size:12px">v31.9.4</small></h1>
     <p>Private operations portal</p>
     <form id="loginForm" action="javascript:void(0)" onsubmit="if(window.fieldOpsLogin){window.fieldOpsLogin(event)}else{document.getElementById('loginMsg').textContent='FieldOps could not initialize. Refresh once; if this remains, use the new deployment URL.'}; return false;">
       <input id="accessKey" type="password" placeholder="Access key" autocomplete="current-password" required>
@@ -75,7 +75,7 @@
 
   <div id="app" data-section="home" style="display:none">
     <header>
-      <div style="display:flex;align-items:center;gap:10px"><img class="a1-app-logo" src="a1-logo.png" alt="A-1 Plumbing & Heating"><div><b>A-1 FIELDOPS</b><small>Plumbing &amp; HVAC · v31.9.3</small></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><img class="a1-app-logo" src="a1-logo.png" alt="A-1 Plumbing & Heating"><div><b>A-1 FIELDOPS</b><small>Plumbing &amp; HVAC · v31.9.4</small></div></div>
       <button id="logout">Sign out</button>
     </header>
     <main>
@@ -97,7 +97,7 @@
 <h2 id="jobFormTitle">New job</h2>
 <label>Client<select id="jobClient" class="search" required></select></label>
 <label>Job title<input id="jobTitle" required maxlength="200" placeholder="e.g. Water heater replacement"></label>
-<label>Service address<input id="jobAddress" maxlength="500"></label>
+<label>Saved property<select id="jobLocationPicker"><option value="">Other / one-time address</option></select></label><input type="hidden" id="jobServiceLocationId"><label>Service address<input id="jobAddress" maxlength="500"></label><button type="button" onclick="manageCustomerProperties('job')">Manage property profiles</button>
 
 <label>Job notes<textarea id="jobNotes" maxlength="4000" placeholder="Access instructions, equipment, and work to prepare"></textarea></label>
 <p class="meta">Assign technicians and manage appointments in Team & Schedule. Saving job details here does not change appointments.</p>
@@ -120,7 +120,7 @@
 <label>Name<input id="clientName" required maxlength="160" autocomplete="name"></label>
 <label>Email<input id="clientEmail" type="email" autocomplete="email" placeholder="Needed to email a quote"></label>
 <label>Phone<input id="clientPhone" type="tel" autocomplete="tel"></label>
-<label>Street address<input id="clientAddress" autocomplete="street-address"></label>
+<label>Billing / primary contact address<input id="clientAddress" autocomplete="street-address"></label>
 <div class="item-grid"><input id="clientCity" placeholder="City" aria-label="City"><input id="clientState" placeholder="State" aria-label="State" value="MA"><input id="clientZip" placeholder="ZIP" aria-label="ZIP" inputmode="numeric"></div>
 <div class="actions"><button id="saveClientBtn" type="submit" class="convert">Save Client &amp; Create Quote</button><button id="cancelCustomerBtn" type="button">Cancel</button></div>
 </form><div id="customers" class="leads"><div class="empty">Choose Customers below to load customers.</div></div></section>
@@ -132,7 +132,7 @@
 <div class="ops-step" id="opsStep1">01 / Customer and job scope</div><label>Client<select id="estCustomerId" class="search" required><option value="">Choose a client</option></select></label>
 <button type="button" id="estimateNewClient">+ New Client</button>
 <label>Job (optional)<select id="estJobId" class="search"><option value="">No job yet — quote only</option></select></label>
-<p class="meta">Choose a client by name. You can send a quote before a job is scheduled.</p>
+<label>Saved property<select id="estLocationPicker"><option value="">Other / one-time address</option></select></label><input type="hidden" id="estServiceLocationId"><label>Service address<input id="estServiceAddress" maxlength="500" placeholder="Street, city, state ZIP"></label><button type="button" id="estManageLocations" onclick="manageCustomerProperties('estimate')">Manage property profiles</button><p class="meta">The selected service address is saved with this quote, separately from the customer billing address.</p>
 <label>Estimate title<input id="estTitle" maxlength="300" placeholder="e.g. 50-gal gas water heater replacement" required></label>
 <label for="estDescription">Work to be quoted</label><textarea id="estDescription" maxlength="20000" placeholder="Describe the work, existing equipment, access and what is included. AI can help polish your notes."></textarea>
 <div id="serviceEstimateTools" style="display:contents"><div class="ops-step" id="opsStep2">02 / Labor and materials pricing</div><label>Pricing method<select id="estPricingMode" aria-label="AI pricing style"><option value="hourly" selected>Hourly cost build-up (recommended)</option><option value="per_task">Per-task / custom pricing</option></select></label><p class="meta">Hourly cost build-up calculates the selling price from technician-hours and marked-up materials. The saved quote is a fixed estimate, not an automatic time-and-materials invoice. Truck and miscellaneous fittings costs are internal only and included in the fixed customer price.</p>
@@ -145,7 +145,7 @@
 <div class="ops-step" id="opsStep3">03 / Customer scope and line items</div><h3 class="entry-section">Office pricing &amp; scope items</h3><p id="estimateItemsHelp" class="entry-help">Use quantity 1 for a fixed-price task, or enter the number of units or hours. Enter the customer price per unit, including any material markup; these rows do not add markup automatically.</p><label style="display:flex;align-items:center;gap:10px"><input id="estTruckFee" type="checkbox" style="width:auto"> Office only: include $75 truck cost recovery</label><div id="estimateItems"></div>
 <button type="button" id="addEstimateItem">+ Add line item</button>
 <label>Whole-job discount ($ off total)<input id="estDiscount" type="number" min="0" step="0.01" value="0" oninput="calcEstimateTotal()"></label><p class="meta">Automatically apportioned across all priced quote items before tax. Customer sees original price, savings and discounted amount. Enter 0 for no discount.</p><p id="estDiscountWarning" class="meta" style="color:#c9202f" role="status"></p><div class="estimate-total">Estimate total: <b id="estimateTotal">$0.00</b></div>
-<div id="estimateMargin" class="meta"></div><section id="projectVisualizerEntry" aria-label="Project visualizer"><div class="ops-step">04 / Project Visualizer</div><div class="visualizer-entry"><div><h3>Show the customer the project</h3><p>Organize site photographs, problem areas, reference images and conceptual renderings. Select which photos appear in newly prepared customer documents. Concept images are always labeled.</p></div><button type="button" id="openEstimateVisualizer">Open Project Visualizer</button></div><p id="projectVisualizerHint" class="meta" role="status">Save your draft estimate first to upload photos to its project record.</p></section><section id="opsDraftPreview" aria-label="Customer proposal preview"><div class="ops-num">05 / CUSTOMER VIEW — UNSAVED PREVIEW</div><h3 id="opsPreviewTitle">Your project proposal</h3><p id="opsPreviewScope"></p><div id="opsPreviewLines"></div><p id="opsPreviewTotal">$0.00</p><p>Save and review the official proposal before sharing.</p></section><section id="opsAuditPanel" aria-label="Professional proposal review"><div class="ops-step">06 / Final proposal review</div><p class="meta">One review of the complete title, scope, line items, missing information and suggested selling price. Pricing suggestions are internal; AI never changes or sends your quote.</p><button id="opsAuditBtn" type="button" class="convert">✦ Review entire proposal</button><button id="opsAuditCancel" type="button" hidden>Cancel review</button><div id="opsAuditResult" role="status" aria-live="polite"></div></section><p id="quoteDraftStatus" class="meta" role="status"></p>
+<div id="estimateMargin" class="meta"></div><section id="projectVisualizerEntry" aria-label="Project visualizer"><div class="ops-step">04 / Project Visualizer</div><div class="visualizer-entry"><div><h3>Show the customer the project</h3><p>Organize site photographs, problem areas, reference images and conceptual renderings. Select which photos appear in newly prepared customer documents. Concept images are always labeled.</p></div><button type="button" id="openEstimateVisualizer">Open Project Visualizer</button></div><p id="projectVisualizerHint" class="meta" role="status">Save your draft estimate first to upload photos to its project record.</p></section><section id="opsDraftPreview" aria-label="Customer proposal preview"><div class="ops-num">05 / CUSTOMER VIEW — UNSAVED PREVIEW</div><h3 id="opsPreviewTitle">Your project proposal</h3><p id="opsPreviewAddress"></p><p id="opsPreviewScope"></p><div id="opsPreviewLines"></div><p id="opsPreviewTotal">$0.00</p><p>Save and review the official proposal before sharing.</p></section><section id="opsAuditPanel" aria-label="Professional proposal review"><div class="ops-step">06 / Final proposal review</div><p class="meta">One review of the complete title, scope, line items, missing information and suggested selling price. Pricing suggestions are internal; AI never changes or sends your quote.</p><button id="opsAuditBtn" type="button" class="convert">✦ Review entire proposal</button><button id="opsAuditCancel" type="button" hidden>Cancel review</button><div id="opsAuditResult" role="status" aria-live="polite"></div></section><p id="quoteDraftStatus" class="meta" role="status"></p>
 <p id="estimateTaxNote" class="meta" hidden></p><button type="submit" id="saveEstimateButton" class="convert">Save Draft Estimate</button><div id="estimateEditActions" class="job-toolbar" hidden><button type="button" id="copyEstimateAsNew">Copy as new quote</button><button type="button" id="cancelEstimateEdit">Cancel editing</button></div>
 </form>
 <div class="ops-heading"><h3>Proposal pipeline</h3><small id="opsQuoteCount"></small></div><div class="item-grid entry-grid" style="margin-bottom:14px"><label>Find proposal<input type="search" id="opsQuoteSearch" placeholder="Customer, project or quote number"></label><label>Stage<select id="opsQuoteFilter"><option value="all">All stages</option><option value="draft">Draft</option><option value="sent">Sent</option><option value="approved">Approved</option><option value="converted">Converted</option><option value="declined">Declined</option></select></label></div><div id="estimates" class="leads"><div class="empty">Choose Estimates below to load estimates.</div></div></section>
@@ -548,24 +548,68 @@ async function loadCustomers(){
 function renderCustomers(){
   const q=($('#customerSearch').value||'').trim().toLowerCase();
   const rows=customerCache.filter(c=>!q||[c.name,c.email,c.phone,c.address,c.city].some(v=>(v||'').toLowerCase().includes(q)));
-  $('#customers').innerHTML=rows.length?rows.map(c=>`<article class="lead"><div class="leadtop"><div><h3>${esc(c.name||'Customer')}</h3><div class="meta">${esc(c.email||'')} ${esc(c.phone||'')}</div></div></div><div class="meta">${esc([c.address,c.city,c.state,c.zip].filter(Boolean).join(', '))}</div><div class="actions">${c.phone?`<a href="tel:${(c.phone||'').replace(/[^+\d]/g,'')}">Call</a><a href="sms:${(c.phone||'').replace(/[^+\d]/g,'')}">Text</a>`:''}${c.email?`<a href="mailto:${encodeURIComponent(c.email)}">Email</a>`:''}<button onclick="prefillEstimate('${c.id}')">Estimate</button><button onclick="editClient('${c.id}')">Edit Client</button><button onclick="openCustomerHistory('${c.id}')">History</button><button onclick="openJobForm('${c.id}')">New Job</button></div></article>`).join(''):'<div class="empty">No matching customers.</div>';
+  $('#customers').innerHTML=rows.length?rows.map(c=>`<article class="lead"><div class="leadtop"><div><h3>${esc(c.name||'Customer')}</h3><div class="meta">${esc(c.email||'')} ${esc(c.phone||'')}</div></div></div><div class="meta">${esc([c.address,c.city,c.state,c.zip].filter(Boolean).join(', '))}</div><div class="actions">${c.phone?`<a href="tel:${(c.phone||'').replace(/[^+\d]/g,'')}">Call</a><a href="sms:${(c.phone||'').replace(/[^+\d]/g,'')}">Text</a>`:''}${c.email?`<a href="mailto:${encodeURIComponent(c.email)}">Email</a>`:''}<button onclick="prefillEstimate('${c.id}')">Estimate</button><button onclick="editClient('${c.id}')">Edit Client</button><button onclick="openCustomerLocations('${c.id}')">Properties</button><button onclick="openCustomerHistory('${c.id}')">History</button><button onclick="openJobForm('${c.id}')">New Job</button></div></article>`).join(''):'<div class="empty">No matching customers.</div>';
 }
 
 function syncEstimateCustomers(selected=$('#estCustomerId').value){
  $('#estCustomerId').innerHTML='<option value="">Choose a client</option>'+customerCache.map(c=>`<option value="${esc(c.id)}">${esc(c.name||'Customer')}${c.email?' — '+esc(c.email):''}</option>`).join('');
  $('#estCustomerId').value=selected;
 }
+// Saved property locations; the customer billing address remains separate.
+const locationPickerConfig={
+ estimate:{picker:'estLocationPicker',address:'estServiceAddress',id:'estServiceLocationId',client:'estCustomerId'},
+ job:{picker:'jobLocationPicker',address:'jobAddress',id:'jobServiceLocationId',client:'jobClient'},
+ invoice:{picker:'invoiceLocationPicker',address:'invoiceServiceAddress',id:'invoiceServiceLocationId',client:'customInvCustomer'}
+};
+const locationRequests={};
+async function customerLocations(clientId){
+ if(!clientId)return [];
+ const {data,error}=await sb.from('customer_locations').select('*').eq('customer_id',clientId).order('is_primary',{ascending:false}).order('created_at',{ascending:true});
+ if(error)throw error;return data||[];
+}
+function syncLocationPicker(kind){
+ const cfg=locationPickerConfig[kind],picker=$('#'+cfg.picker),id=$('#'+cfg.id),address=$('#'+cfg.address);if(!picker||!id||!address)return;
+ picker.value=[...picker.options].some(o=>o.value===id.value)?id.value:'';if(kind==='estimate'&&$('#opsPreviewAddress'))$('#opsPreviewAddress').textContent=address.value;
+}
+async function loadLocationPicker(kind,clientId,selected='',savedAddress=null){
+ const cfg=locationPickerConfig[kind],picker=$('#'+cfg.picker),address=$('#'+cfg.address),id=$('#'+cfg.id);
+ if(!picker||!address||!id)return;
+ const request=(locationRequests[kind]||0)+1;locationRequests[kind]=request;
+ picker.disabled=true;picker.replaceChildren(new Option('Loading saved properties…',''));
+ try{
+  const rows=await customerLocations(clientId);if(locationRequests[kind]!==request||$('#'+cfg.client)?.value!==clientId)return;
+  picker.replaceChildren(new Option('Other / one-time address',''));
+  for(const l of rows){const option=new Option(l.label+' — '+A1Locations.format(l)+(l.is_primary?' (Primary)':''),l.id);option.dataset.address=A1Locations.format(l);picker.add(option);}
+  let choice=selected?rows.find(l=>l.id===selected):savedAddress!=null?rows.find(l=>A1Locations.key(A1Locations.format(l))===A1Locations.key(savedAddress)):rows.find(l=>l.is_primary)||rows[0];
+  // Never silently replace the address on a previously saved record.
+  if(savedAddress!=null){address.value=savedAddress;id.value=choice?.id||selected||'';}else{address.value=choice?A1Locations.format(choice):A1Locations.format(customerById(clientId));id.value=choice?.id||'';}
+  syncLocationPicker(kind);
+  picker.onchange=()=>{id.value=picker.value;address.value=picker.selectedOptions[0]?.dataset.address||'';if(kind==='estimate'){if($('#opsPreviewAddress'))$('#opsPreviewAddress').textContent=address.value;persistQuoteDraft();}};
+  address.oninput=()=>{const opt=picker.selectedOptions[0];if(id.value&&opt?.dataset.address!==address.value){id.value='';picker.value='';}if(kind==='estimate')persistQuoteDraft();};
+ }catch(e){if(locationRequests[kind]!==request)return;picker.replaceChildren(new Option('Other / one-time address',''));if(savedAddress!=null){address.value=savedAddress;id.value=selected||'';}else{address.value='';id.value='';}showBanner('Could not load saved properties: '+e.message,'error');}
+ finally{if(locationRequests[kind]===request)picker.disabled=kind==='estimate'&&(!!estimateEditor?.locked||!!$('#estJobId')?.value);}
+}
+function applyEstimateJobLocation(){
+ const job=$('#estJobId'),option=job.selectedOptions[0],locked=!!estimateEditor?.locked;
+ if(job.value&&option?.dataset.address){$('#estServiceAddress').value=option.dataset.address;$('#estServiceLocationId').value=option.dataset.location||'';syncLocationPicker('estimate');}
+ $('#estLocationPicker').disabled=locked||!!job.value;$('#estServiceAddress').disabled=locked||!!job.value;$('#estManageLocations').disabled=locked||!!job.value;
+ if(!estimateHydrating)persistQuoteDraft();
+}
+window.manageCustomerProperties=kind=>{const cfg=locationPickerConfig[kind],id=$('#'+cfg.client)?.value;if(!id){showBanner('Choose a customer first.','error');return;}openCustomerLocations(id,kind);};
+
 let estimateJobRequest=0;
 async function loadEstimateJobs(){
  const client=$('#estCustomerId').value,request=++estimateJobRequest;
  $('#estJobId').innerHTML='<option value="">No job yet — quote only</option>';
+ await loadLocationPicker('estimate',client);if(request!==estimateJobRequest)return;
  if(!client)return;
- const {data,error}=await sb.from('jobs').select('id,title,status,archived_at').eq('customer_id',client).order('created_at',{ascending:false});
+ const {data,error}=await sb.from('jobs').select('id,title,status,archived_at,address,service_location_id').eq('customer_id',client).order('created_at',{ascending:false});
  if(request!==estimateJobRequest)return;
  if(error){showBanner('Jobs could not load. You can still save a quote without a job.','error');return;}
- $('#estJobId').innerHTML+=(data||[]).filter(j=>!j.archived_at&&!['completed','cancelled'].includes(j.status)).map(j=>`<option value="${esc(j.id)}">${esc(j.title||'Service job')} — ${esc(j.status||'scheduled')}</option>`).join('');
+ $('#estJobId').innerHTML+=(data||[]).filter(j=>!j.archived_at&&!['completed','cancelled'].includes(j.status)).map(j=>`<option value="${esc(j.id)}" data-address="${esc(j.address||'')}" data-location="${esc(j.service_location_id||'')}">${esc(j.title||'Service job')} — ${esc(j.status||'scheduled')}</option>`).join('');
 }
-$('#estCustomerId').onchange=loadEstimateJobs;
+$('#estCustomerId').onchange=async()=>{await loadEstimateJobs();applyEstimateJobLocation();};
+$('#estJobId').onchange=applyEstimateJobLocation;
 let editingClientId=null;
 function openNewClient(){editingClientId=null;setSection('customers');$('#customerForm').reset();$('#clientFormTitle').textContent='New client';$('#saveClientBtn').textContent='Save Client & Create Quote';$('#customerForm').style.display='grid';$('#clientName').focus();}
 window.editClient=id=>{
@@ -600,17 +644,17 @@ window.openJobForm=async(clientId='',jobId=null)=>{
  $('#jobClient').value=job?.customer_id||clientId;$('#jobClient').disabled=!!jobId;
  $('#jobTitle').value=job?.title||'';$('#jobNotes').value=job?.notes||'';
  const client=customerById($('#jobClient').value);
- $('#jobAddress').value=job?.address||[client?.address,client?.city,client?.state,client?.zip].filter(Boolean).join(', ');
+ await loadLocationPicker('job',client?.id||'',job?.service_location_id||'',job?job.address||'':null);
  $('#jobFormTitle').textContent=job?'Edit job':'New job';$('#jobForm').style.display='grid';$('#jobTitle').focus();
 };
 window.quoteForJob=async id=>{
  const job=jobCache.find(j=>j.id===id);if(!job?.customer_id){showBanner('Add a client to this job before preparing a quote.','error');return;}
- await loadCustomers();if(!await prefillEstimate(job.customer_id))return;$('#estJobId').value=id;$('#estTitle').value=job.title||'';
+ await loadCustomers();if(!await prefillEstimate(job.customer_id))return;$('#estJobId').value=id;$('#estTitle').value=job.title||'';applyEstimateJobLocation();
  if($('#estJobId').value!==id)showBanner('This job is no longer active. The quote can be saved without a job.','error');
 };
 $('#newJobBtn').onclick=()=>openJobForm();
 $('#cancelJobBtn').onclick=()=>{$('#jobForm').style.display='none';};
-$('#jobClient').onchange=()=>{const c=customerById($('#jobClient').value);$('#jobAddress').value=[c?.address,c?.city,c?.state,c?.zip].filter(Boolean).join(', ');};
+$('#jobClient').onchange=()=>loadLocationPicker('job',$('#jobClient').value);
 $('#jobForm').onsubmit=async e=>{
  e.preventDefault();const button=e.target.querySelector('[type="submit"]');if(button.disabled)return;button.disabled=true;
  try{
@@ -618,7 +662,7 @@ $('#jobForm').onsubmit=async e=>{
  if(!client)throw new Error('Choose a client for the job.');if(!title)throw new Error('Enter a job title.');if(!currentSession?.user?.id)throw new Error('Sign in again before saving a job.');
  const existing=editingJobId?jobCache.find(j=>j.id===editingJobId):null;if(editingJobId&&(!existing||['completed','cancelled'].includes(existing.status)))throw new Error('Refresh the job before editing.');
  if(existing&&existing.customer_id!==client.id)throw new Error('An existing job must keep its original client.');
- const payload={title,address:$('#jobAddress').value.trim()||null,notes:$('#jobNotes').value.trim()||null,updated_at:new Date().toISOString()};
+ const payload={title,address:$('#jobAddress').value.trim()||null,service_location_id:$('#jobServiceLocationId').value||null,notes:$('#jobNotes').value.trim()||null,updated_at:new Date().toISOString()};
  if(!existing)Object.assign(payload,{customer_id:client.id,owner_id:currentSession.user.id,assigned_to:currentSession.user.id,status:'new'});
  const query=existing?sb.from('jobs').update(payload).eq('id',existing.id).eq('status',existing.status):sb.from('jobs').insert(payload);
  const {data,error}=await query.select().single();if(error)throw error;if(!data?.id)throw new Error('The job changed while saving. Refresh and try again.');
@@ -641,7 +685,7 @@ function docMessage(kind,doc,items=[],customer=null){
     ? `Thank you for the opportunity to provide this quote. Below is a summary of the proposed work.`
     : `Thank you for choosing A-1 Plumbing & Heating. Below is a summary of your invoice.`;
   const scopeBlock=[title,scope].filter(Boolean).join(' — ');
-  return `${greeting}\n\n${intro}\n\n${isEstimate?'Quote':'Invoice'} #${number || '—'}${scopeBlock?`\nScope: ${scopeBlock}`:''}\nTotal: ${total}\n\nPlease reply to this email or call 339-224-4517 with any questions.\n\nThank you,\nA-1 Plumbing & Heating Co.\n339-224-4517\na1plumbingboston@gmail.com`;
+  return `${greeting}\n\n${intro}\n\n${isEstimate?'Quote':'Invoice'} #${number || '—'}${doc.service_address?`\nService address: ${doc.service_address}`:''}${scopeBlock?`\nScope: ${scopeBlock}`:''}\nTotal: ${total}\n\nPlease reply to this email or call 339-224-4517 with any questions.\n\nThank you,\nA-1 Plumbing & Heating Co.\n339-224-4517\na1plumbingboston@gmail.com`;
 }
 const sendingDocuments=new Set();
 window.sendCustomerDocument=async(kind,id)=>{
@@ -724,7 +768,7 @@ $('#estTruckFee').onchange=()=>{const enabled=$('#estTruckFee').checked,rows=est
 $('#newEstimateBtn').onclick=async()=>{if(!confirmEstimateReplacement())return;const generation=estimateEditorLoad;await loadCustomers();if(generation!==estimateEditorLoad)return;await prefillEstimate('',{force:true});};
 $('#refreshEstimates').onclick=loadEstimates;
 let quoteSaveRequestId=crypto.randomUUID(),estimateEditor=null,estimateEditorLoad=0,estimateHydrating=0;
-const estimateContextFields=['estQuoteMode','estPricingMode','estZip','estLaborHours','estLaborRate','estMaterialCost','estMarkup','estContingency','estDescriptionQuestion8'];
+const estimateContextFields=['estServiceAddress','estServiceLocationId','estQuoteMode','estPricingMode','estZip','estLaborHours','estLaborRate','estMaterialCost','estMarkup','estContingency','estDescriptionQuestion8'];
 function captureEstimateContext(){return {version:1,fields:Object.fromEntries(estimateContextFields.map(id=>[id,$('#'+id)?.value??''])),construction:$('#estQuoteMode').value==='remodel'?(window.A1TaskEstimator?.capture()||null):null};}
 function confirmEstimateReplacement(){
  const form=$('#estimateForm');if(form.style.display==='none')return true;
@@ -733,7 +777,7 @@ function confirmEstimateReplacement(){
 }
 function updateEstimateEditorUI(){
  const locked=!!estimateEditor?.locked;
- $('#estCustomerId').disabled=locked;$('#estJobId').disabled=locked;$('#estimateNewClient').hidden=locked;
+ $('#estCustomerId').disabled=locked;$('#estJobId').disabled=locked;$('#estimateNewClient').hidden=locked;$('#estLocationPicker').disabled=locked||!!$('#estJobId').value;$('#estServiceAddress').disabled=locked||!!$('#estJobId').value;$('#estManageLocations').disabled=locked||!!$('#estJobId').value;
  $('#estimateEditActions').hidden=!estimateEditor;
  $('#saveEstimateButton').textContent=estimateEditor?(locked?'Create change order':'Save estimate changes'):'Save Draft Estimate';
  $('#estimateTaxNote').hidden=!Number(estimateEditor?.tax);$('#estimateTaxNote').textContent=estimateEditor?.tax?'Includes existing tax of '+money(estimateEditor.tax)+'.':'';
@@ -773,6 +817,7 @@ window.openEstimateEditor=async(id,{recovering=false}={})=>{
   syncEstimateCustomers(doc.customer_id);$('#estTitle').value=doc.title||'';$('#estDescription').value=doc.description||'';
   await loadEstimateJobs();if(load!==estimateEditorLoad)return false;restoreEstimateContext(data.estimator_context,doc);
   if(doc.job_id&&![...$('#estJobId').options].some(o=>o.value===doc.job_id))$('#estJobId').add(new Option('Existing linked job',doc.job_id));$('#estJobId').value=doc.job_id||'';
+  if(doc.service_address!=null){$('#estServiceAddress').value=doc.service_address;$('#estServiceLocationId').value=doc.service_location_id||'';}syncLocationPicker('estimate');if(doc.job_id)applyEstimateJobLocation();
   $('#estimateItems').innerHTML='';let discount=0;
   for(const item of data.items||[]){if(Number(item.unit_price)<0)discount-=Number(item.quantity)*Number(item.unit_price);else addEstimateItem(item.description,Number(item.quantity),Number(item.unit_price));}
   $('#estDiscount').value=String(discount);calcEstimateTotal();updateEstimateEditorUI();
@@ -841,7 +886,7 @@ window.openEstimate=async id=>{
  const customer=customerById(estimate?.customer_id);
  const contactButtons=customer?`${customer.phone?`<button onclick='contactDoc("estimate","call",customerById("${estimate.customer_id}"),estimateCache.find(x=>String(x.id)===String("${id}")),window._estimateItems?.["${id}"]||[])'>Call</button><button onclick='contactDoc("estimate","sms",customerById("${estimate.customer_id}"),estimateCache.find(x=>String(x.id)===String("${id}")),window._estimateItems?.["${id}"]||[])'>Text Quote</button>`:''}${customer.email?`<button class='convert' onclick="sendCustomerDocument('estimate','${id}')">Send Quote</button><button onclick='contactDoc("estimate","email",customerById("${estimate.customer_id}"),estimateCache.find(x=>String(x.id)===String("${id}")),window._estimateItems?.["${id}"]||[])'>Email Draft</button>`:''}`:'';
  window._estimateItems=window._estimateItems||{}; window._estimateItems[id]=items||[];
- detail.innerHTML=`<div class="eyebrow">ESTIMATE</div><h2 id="estimateModalTitle">${esc(estimate?.title||estimate?.estimate_number||'Estimate')}</h2><div class="meta" id="documentStatus-estimate-${id}">Status: ${esc(estimate?.status||'draft')}</div>${estimate?.description?`<p>${esc(estimate.description)}</p>`:''}<div>${rows||'<div class="empty">No line items.</div>'}</div><div class="detail-total"><span>Total</span><b>${Number(estimate?.total||estimate?.total_amount||0).toLocaleString(undefined,{style:'currency',currency:'USD'})}</b></div><div id="estimateAiPanel"></div><div id="signatureStatus-${id}" class="signature-status"></div>${contactButtons?`<h3>Contact / Send quote</h3><div class="actions">${contactButtons}</div><p class="meta">Send Quote emails a secure, read-only review and signing link. After signing, the customer receives a signed PDF. Email Draft opens your mail app with the signing link.</p>`:''}<div class="actions"><button class="convert" onclick="openBrandedDocument('estimate','${id}')">View project proposal</button><button onclick="createSigningLink('estimate','${id}')">Preview / share link</button><button onclick="openDeliveryHistory('estimate','${id}')">Email activity</button><button onclick="openEstimateVisualizer('${id}')">Project Visualizer</button><button onclick="openEstimateProposalSettings('${id}')">Options &amp; milestones</button><button onclick="openEstimateEditor('${id}')">Edit estimate</button><button onclick="setEstimateStatus('${id}','sent')">Mark Sent</button><button class="convert" onclick="setEstimateStatus('${id}','approved')">Mark Approved</button><button onclick="setEstimateStatus('${id}','declined')">Declined</button>${['approved','converted'].includes(estimate?.status)?`<button onclick="scheduleApprovedQuote('${id}')">Create Job</button>`:''}${estimate?.status==='approved'?`<button class="convert" onclick="createInvoiceFromEstimate('${id}')">Create Invoice</button>`:''}</div>`;
+ detail.innerHTML=`<div class="eyebrow">ESTIMATE</div><h2 id="estimateModalTitle">${esc(estimate?.title||estimate?.estimate_number||'Estimate')}</h2><div class="meta" id="documentStatus-estimate-${id}">Status: ${esc(estimate?.status||'draft')}</div>${estimate?.service_address?`<div class="meta"><b>Service address:</b> ${esc(estimate.service_address)}</div>`:''}${estimate?.description?`<p>${esc(estimate.description)}</p>`:''}<div>${rows||'<div class="empty">No line items.</div>'}</div><div class="detail-total"><span>Total</span><b>${Number(estimate?.total||estimate?.total_amount||0).toLocaleString(undefined,{style:'currency',currency:'USD'})}</b></div><div id="estimateAiPanel"></div><div id="signatureStatus-${id}" class="signature-status"></div>${contactButtons?`<h3>Contact / Send quote</h3><div class="actions">${contactButtons}</div><p class="meta">Send Quote emails a secure, read-only review and signing link. After signing, the customer receives a signed PDF. Email Draft opens your mail app with the signing link.</p>`:''}<div class="actions"><button class="convert" onclick="openBrandedDocument('estimate','${id}')">View project proposal</button><button onclick="createSigningLink('estimate','${id}')">Preview / share link</button><button onclick="openDeliveryHistory('estimate','${id}')">Email activity</button><button onclick="openEstimateVisualizer('${id}')">Project Visualizer</button><button onclick="openEstimateProposalSettings('${id}')">Options &amp; milestones</button><button onclick="openEstimateEditor('${id}')">Edit estimate</button><button onclick="setEstimateStatus('${id}','sent')">Mark Sent</button><button class="convert" onclick="setEstimateStatus('${id}','approved')">Mark Approved</button><button onclick="setEstimateStatus('${id}','declined')">Declined</button>${['approved','converted'].includes(estimate?.status)?`<button onclick="scheduleApprovedQuote('${id}')">Create Job</button>`:''}${estimate?.status==='approved'?`<button class="convert" onclick="createInvoiceFromEstimate('${id}')">Create Invoice</button>`:''}</div>`;
  await loadInvoiceSignatureStatus(id,'estimate');
  }catch(err){detail.innerHTML='<div class="empty">Estimate detail could not load. '+esc(err?.message||String(err))+'</div>';}
 };
@@ -983,9 +1028,10 @@ function installAllocateAssist(){
 new MutationObserver(installAllocateAssist).observe(document.body,{childList:true,subtree:true});installAllocateAssist();
 window.newCustomInvoice=async()=>{
  await loadCustomers();const requestId=crypto.randomUUID();$('#invoiceModal').style.display='flex';
- $('#invoiceDetail').innerHTML=`<h2>New customer invoice</h2><p class="meta">Save a draft, then use AI Write Invoice to polish your wording before sending.</p><form id="customInvoiceForm" class="estimate-form"><label>Customer<select id="customInvCustomer" required><option value="">Choose a customer</option>${customerCache.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label>Invoice title<input id="editInvTitle" required maxlength="300" placeholder="e.g. Kitchen faucet replacement"></label><label for="editInvDescription">Work performed / invoice description</label><textarea id="editInvDescription" placeholder="Describe the completed work, materials used and any remaining work."></textarea><h3>Customer line items</h3><p class="entry-help">Use quantity 1 for a fixed-price task, or enter units or hours. Include any material markup in the customer unit price; no additional markup is added here.</p><label style="display:flex;align-items:center;gap:10px"><input id="invoiceTruckFee" type="checkbox" style="width:auto"> Office only: include $75 truck cost recovery</label><div id="invoiceEditItems">${invoiceEditRow('',1,0)}</div><button type="button" id="addCustomItem">+ Add line item</button><label>Discount ($ off total)<input id="editDiscount" type="number" min="0" step="0.01" value="0" oninput="calcEditDocumentTotal()"></label><p id="editDiscountWarning" class="meta" style="color:#c9202f" role="status"></p><div class="detail-total" aria-live="polite">Total <b id="editDocumentTotal"></b></div><button class="convert" type="submit">Save Draft & Review</button><button type="button" onclick="$('#invoiceModal').style.display='none'">Cancel</button></form>`;
+ $('#invoiceDetail').innerHTML=`<h2>New customer invoice</h2><p class="meta">Save a draft, then use AI Write Invoice to polish your wording before sending.</p><form id="customInvoiceForm" class="estimate-form"><label>Customer<select id="customInvCustomer" required><option value="">Choose a customer</option>${customerCache.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><label>Saved property<select id="invoiceLocationPicker"><option value="">Other / one-time address</option></select></label><input type="hidden" id="invoiceServiceLocationId"><label>Service address<input id="invoiceServiceAddress" maxlength="500" placeholder="Street, city, state ZIP"></label><button type="button" onclick="manageCustomerProperties('invoice')">Manage property profiles</button><label>Invoice title<input id="editInvTitle" required maxlength="300" placeholder="e.g. Kitchen faucet replacement"></label><label for="editInvDescription">Work performed / invoice description</label><textarea id="editInvDescription" placeholder="Describe the completed work, materials used and any remaining work."></textarea><h3>Customer line items</h3><p class="entry-help">Use quantity 1 for a fixed-price task, or enter units or hours. Include any material markup in the customer unit price; no additional markup is added here.</p><label style="display:flex;align-items:center;gap:10px"><input id="invoiceTruckFee" type="checkbox" style="width:auto"> Office only: include $75 truck cost recovery</label><div id="invoiceEditItems">${invoiceEditRow('',1,0)}</div><button type="button" id="addCustomItem">+ Add line item</button><label>Discount ($ off total)<input id="editDiscount" type="number" min="0" step="0.01" value="0" oninput="calcEditDocumentTotal()"></label><p id="editDiscountWarning" class="meta" style="color:#c9202f" role="status"></p><div class="detail-total" aria-live="polite">Total <b id="editDocumentTotal"></b></div><button class="convert" type="submit">Save Draft & Review</button><button type="button" onclick="$('#invoiceModal').style.display='none'">Cancel</button></form>`;
+ $('#customInvCustomer').onchange=()=>loadLocationPicker('invoice',$('#customInvCustomer').value);
  $('#addCustomItem').onclick=()=>{$('#invoiceEditItems').insertAdjacentHTML('beforeend',invoiceEditRow());calcEditDocumentTotal();};$('#invoiceEditItems').addEventListener('input',calcEditDocumentTotal);installInvoiceTruckFee();calcEditDocumentTotal();
- $('#customInvoiceForm').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('[type="submit"]');if(button.disabled)return;button.disabled=true;try{const items=[...document.querySelectorAll('#invoiceEditItems .invoice-edit-row')].map(r=>({description:r.querySelector('.edit-desc').value.trim(),quantity:Number(r.querySelector('.edit-qty').value),unit_price:Number(r.querySelector('.edit-price').value)}));appendQuoteDiscount(items,$('#editDiscount').value);const r=await fetch('/api/update-invoice',{method:'POST',headers:{'Content-Type':'application/json','x-fieldops-key':getAccessKey()},body:JSON.stringify({action:'create',kind:'invoice',id:requestId,customer_id:$('#customInvCustomer').value,title:$('#editInvTitle').value,description:$('#editInvDescription').value,items})}),j=await r.json();if(!r.ok)throw new Error(j.error);invoiceArchived=false;await loadInvoices();await openInvoice(j.id);showBanner('Draft saved. Use AI Write Invoice, review, then Send Invoice.','success');}catch(e){showBanner(e.message,'error');}finally{button.disabled=false;}};
+ $('#customInvoiceForm').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('[type="submit"]');if(button.disabled)return;button.disabled=true;try{const items=[...document.querySelectorAll('#invoiceEditItems .invoice-edit-row')].map(r=>({description:r.querySelector('.edit-desc').value.trim(),quantity:Number(r.querySelector('.edit-qty').value),unit_price:Number(r.querySelector('.edit-price').value)}));appendQuoteDiscount(items,$('#editDiscount').value);const r=await fetch('/api/update-invoice',{method:'POST',headers:{'Content-Type':'application/json','x-fieldops-key':getAccessKey()},body:JSON.stringify({action:'create',kind:'invoice',id:requestId,customer_id:$('#customInvCustomer').value,service_address:$('#invoiceServiceAddress').value.trim(),service_location_id:$('#invoiceServiceLocationId').value||null,title:$('#editInvTitle').value,description:$('#editInvDescription').value,items})}),j=await r.json();if(!r.ok)throw new Error(j.error);invoiceArchived=false;await loadInvoices();await openInvoice(j.id);showBanner('Draft saved. Use AI Write Invoice, review, then Send Invoice.','success');}catch(e){showBanner(e.message,'error');}finally{button.disabled=false;}};
 };
 function invoiceEditRow(description='',quantity=1,price=0){return `<div class="invoice-edit-row"><label class="entry-description">Item description<input class="edit-desc" value="${esc(description)}" placeholder="e.g. Replace kitchen faucet" required></label><label>Quantity<input class="edit-qty" type="number" step="any" min="0.001" value="${quantity}" required></label><label>Customer unit price ($)<input class="edit-price" type="number" step=".01" min="0" value="${price}" required></label><button type="button" aria-label="Remove line item" onclick="this.parentElement.remove();calcEditDocumentTotal()">Remove</button></div>`;}
 
@@ -1182,7 +1228,7 @@ function onEstimateInputsChanged(event){
 $('#estimateForm').addEventListener('input',onEstimateInputsChanged);$('#estimateForm').addEventListener('change',onEstimateInputsChanged);
 
 const quoteDraftStorageKey='a1_fieldops_quote_draft_v1';
-const quoteDraftFields=['estQuoteMode','estCustomerId','estJobId','estTitle','estDescription','estPricingMode','estZip','estLaborHours','estLaborRate','estMaterialCost','estMarkup','estContingency','estDiscount','estDescriptionQuestion8'];
+const quoteDraftFields=['estServiceAddress','estServiceLocationId','estQuoteMode','estCustomerId','estJobId','estTitle','estDescription','estPricingMode','estZip','estLaborHours','estLaborRate','estMaterialCost','estMarkup','estContingency','estDiscount','estDescriptionQuestion8'];
 let restoringQuoteDraft=false;
 function readQuoteDraft(){try{return JSON.parse(localStorage.getItem(quoteDraftStorageKey)||'null');}catch{return null;}}
 function refreshQuoteDraftNotice(){$('#quoteDraftNotice').hidden=!readQuoteDraft();}
@@ -1207,6 +1253,7 @@ $('#restoreQuoteDraft').onclick=async()=>{
   if(!draft.fields.estQuoteMode&&/^Remodel — /.test(draft.fields.estTitle||''))$('#estQuoteMode').value='remodel';
   await loadEstimateJobs();if(generation!==estimateEditorLoad)return;
   if(draft.fields.estJobId&&![...$('#estJobId').options].some(o=>o.value===draft.fields.estJobId))$('#estJobId').add(new Option('Existing linked job',draft.fields.estJobId));$('#estJobId').value=draft.fields.estJobId||'';
+  if(Object.hasOwn(draft.fields,'estServiceAddress')){$('#estServiceAddress').value=draft.fields.estServiceAddress||'';$('#estServiceLocationId').value=draft.fields.estServiceLocationId||'';syncLocationPicker('estimate');}if($('#estJobId').value)applyEstimateJobLocation();
   $('#estimateItems').innerHTML='';draft.items.slice(0,100).forEach(i=>addEstimateItem(i.description,Number.isFinite(Number(i.quantity))?Number(i.quantity):1,Number.isFinite(Number(i.unit_price))?Number(i.unit_price):0));
   window.A1TaskEstimator?.restore(draft.context?.construction||null);updateEstimateEditorUI();syncRestoredEstimateRate(draft.fields);calcEstimateTotal();estimateHydrating=0;$('#estimateForm').style.display='grid';
   $('#quoteDraftStatus').textContent='Recovered your quote details and prices. Review before saving. If another device changed this quote, reload its latest version before saving.';
@@ -1246,6 +1293,36 @@ const toolModal=document.createElement('div');toolModal.id='fieldToolsModal';too
 let toolGeneration=0,toolReturnFocus=null;
 $('#closeFieldTools').onclick=()=>{toolGeneration++;toolModal.style.display='none';toolReturnFocus?.focus();};
 function showTool(){toolReturnFocus=document.activeElement;toolModal.style.display='flex';toolModal.scrollTop=0;$('#fieldToolsBody').onclick=null;$('#fieldToolsBody').innerHTML='<p>Loading…</p>';$('#closeFieldTools').focus();return ++toolGeneration;}
+window.openCustomerLocations=async(clientId,target='')=>{
+ const generation=showTool(),body=$('#fieldToolsBody'),valid=()=>generation===toolGeneration&&!!getAccessKey();
+ try{
+  const [locations,records]=await Promise.all([customerLocations(clientId),toolRequest('history',{customer_id:clientId})]);if(!valid())return;
+  const name=customerById(clientId)?.name||'Customer';
+  body.innerHTML=`<h2>${esc(name)} — Properties</h2><p class="meta">Saved service locations, equipment, access notes and work history. Billing/contact details remain on the customer profile.</p><button type="button" class="convert" id="addPropertyProfile">+ Add property</button><div id="propertyProfileForm"></div><div id="propertyProfileList"></div>`;
+  const list=$('#propertyProfileList');
+  const historyRows=(title,rows,type)=>`<h4>${title} (${rows.length})</h4>${rows.length?rows.map(r=>`<div class="property-history-row"><div><b>${esc(r.title||r.invoice_number||r.estimate_number||'Job')}</b><div class="meta">${esc(r.status||'')} · ${esc(new Date(r.created_at).toLocaleDateString())}${type==='job'?'': ' · '+money(r.total)}</div></div><button type="button" data-property-review="${type}" data-record-id="${esc(r.id)}">${type==='job'?'Photos':'Review'}</button></div>`).join(''):'<p class="meta">No records linked to this address.</p>'}`;
+  list.innerHTML=locations.length?locations.map(l=>{const h=A1Locations.history(l,records);return `<article class="property-profile"><div class="property-profile-top"><div><h3>${esc(l.label)} ${l.is_primary?'<small class="property-primary">Primary</small>':''}</h3><p>${esc(A1Locations.format(l))}</p></div></div><div class="property-profile-actions">${target?`<button type="button" class="convert" data-property-use="${esc(l.id)}">Use this property</button>`:''}<button type="button" data-property-edit="${esc(l.id)}">Edit profile</button>${l.is_primary?'':`<button type="button" data-property-primary="${esc(l.id)}">Make primary</button>`}</div><details><summary>Property details &amp; work history (${h.jobs.length+h.estimates.length+h.invoices.length})</summary>${l.equipment_notes?`<h4>Equipment &amp; plumbing</h4><p class="property-notes">${esc(l.equipment_notes)}</p>`:''}${l.access_notes?`<h4>Access instructions</h4><p class="property-notes">${esc(l.access_notes)}</p>`:''}${l.notes?`<h4>Property notes</h4><p class="property-notes">${esc(l.notes)}</p>`:''}${historyRows('Jobs',h.jobs,'job')}${historyRows('Quotes',h.estimates,'estimate')}${historyRows('Invoices',h.invoices,'invoice')}</details></article>`}).join(''):'<p>No saved properties yet. Add the first property.</p>';
+  function edit(l={}){
+   const formHost=$('#propertyProfileForm');formHost.innerHTML=`<form class="estimate-form property-form"><h3>${l.id?'Edit property':'New property'}</h3><label>Property label<input name="label" required maxlength="120" value="${esc(l.label||'')}" placeholder="e.g. Hyde Park addition"></label><label>Street address<input name="address" required maxlength="250" value="${esc(l.address||'')}" autocomplete="street-address"></label><div class="item-grid"><label>City<input name="city" maxlength="120" value="${esc(l.city||'')}"></label><label>State<input name="state" maxlength="40" value="${esc(l.state||'MA')}"></label><label>ZIP<input name="zip" maxlength="20" value="${esc(l.zip||'')}"></label></div><label>Equipment &amp; plumbing details<textarea name="equipment_notes" maxlength="4000" placeholder="Water heater, boiler, pipe types, serial numbers…">${esc(l.equipment_notes||'')}</textarea></label><label>Access instructions (office only)<textarea name="access_notes" maxlength="4000" placeholder="Access, shutoff locations, parking…">${esc(l.access_notes||'')}</textarea></label><label>Property notes (office only)<textarea name="notes" maxlength="4000">${esc(l.notes||'')}</textarea></label><div class="actions"><button type="submit" class="convert">Save property</button><button type="button" id="cancelPropertyForm">Cancel</button></div><p role="status" id="propertySaveStatus"></p></form>`;
+   $('#cancelPropertyForm').onclick=()=>formHost.replaceChildren();
+   const f=formHost.querySelector('form');f.onsubmit=async event=>{event.preventDefault();const b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;try{
+     const data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));if(!data.label||!data.address)throw Error('Enter a label and street address.');
+     const payload={...data,customer_id:clientId,updated_at:new Date().toISOString()};if(!l.id)payload.is_primary=!locations.length;
+     const q=l.id?sb.from('customer_locations').update(payload).eq('id',l.id).eq('customer_id',clientId):sb.from('customer_locations').insert(payload);
+     const {data:saved,error}=await q.select().single();if(error)throw error;if(!saved?.id)throw Error('Property was not saved.');
+     if(valid()){showBanner('Property profile saved. Historical document addresses stay unchanged.','success');await openCustomerLocations(clientId,target);}
+    }catch(e){if(valid())$('#propertySaveStatus').textContent=e.message;}finally{b.disabled=false;}};
+  }
+  $('#addPropertyProfile').onclick=()=>edit();
+  body.onclick=async e=>{const b=e.target.closest('button');if(!b||!valid())return;const l=locations.find(x=>x.id===(b.dataset.propertyEdit||b.dataset.propertyUse||b.dataset.propertyPrimary));try{
+   if(b.dataset.propertyEdit&&l){edit(l);return;}
+   if(b.dataset.propertyPrimary&&l){b.disabled=true;const {error}=await sb.rpc('fieldops_set_primary_location',{p_customer_id:clientId,p_location_id:l.id});if(error)throw error;await openCustomerLocations(clientId,target);return;}
+   if(b.dataset.propertyUse&&l&&target){await loadLocationPicker(target,clientId,l.id,A1Locations.format(l));$('#closeFieldTools').click();if(target==='estimate')persistQuoteDraft();return;}
+   if(b.dataset.propertyReview&&b.dataset.recordId){const record=b.dataset.recordId;$('#closeFieldTools').click();if(b.dataset.propertyReview==='job')return openJobPhotos(record,clientId);if(b.dataset.propertyReview==='estimate'){await loadEstimates();return openEstimate(record);}await loadInvoices();return openInvoice(record);}
+  }catch(err){showBanner(err.message,'error');b.disabled=false;}};
+ }catch(e){if(valid())body.textContent=e.message;}
+};
+
 
 window.reviewBusinessInvoice=async id=>{try{
  $('#closeFieldTools').click();setSection('invoices');await loadCustomers();
@@ -1322,7 +1399,7 @@ window.openDeliveryHistory=async(kind,id)=>{
  const builder=by('hourlyBuilder');builder.hidden=by('estQuoteMode').value==='remodel'||by('estPricingMode').value!=='hourly';
  const breakdown=by('hourlyBreakdown'),status=by('hourlyPriceStatus'),apply=by('hourlyApplyPrice');breakdown.replaceChildren();
  if(!builder.hidden){try{const result=A1HourlyProposal(input());for(const [label,value] of [['Labor',result.labor],['Materials billed',result.materials],['Fittings allowance (office only)',result.allowance],['Truck cost recovery (office only)',result.truckFee],['Discount',-result.discount],['Existing tax',result.tax]])if(value!==0||label==='Labor'||label==='Materials billed')pair(breakdown,label,value);by('hourlySellingPrice').textContent=dollars(result.total);const actual=by('estimateTotal').textContent;status.textContent=result.items.length?'Calculated price '+dollars(result.total)+' · Current draft '+actual+'. Use Build quote to apply; saved pricing never changes automatically.':'Enter your estimated hours or material cost.';apply.disabled=!result.items.length;}catch(e){by('hourlySellingPrice').textContent='—';status.textContent=e.message;apply.disabled=true;}}
- by('opsPreviewTitle').textContent=by('estTitle').value.trim()||'Your project proposal';by('opsPreviewScope').textContent=by('estDescription').value.trim()||'Enter the project scope above.';
+ by('opsPreviewTitle').textContent=by('estTitle').value.trim()||'Your project proposal';by('opsPreviewAddress').textContent=by('estServiceAddress').value.trim();by('opsPreviewScope').textContent=by('estDescription').value.trim()||'Enter the project scope above.';
  const preview=by('opsPreviewLines');preview.replaceChildren();
  try{
   A1Documents.checkCustomerScope({title:by('estTitle').value,description:by('estDescription').value,notes:estimateEditor?.notes||''});
