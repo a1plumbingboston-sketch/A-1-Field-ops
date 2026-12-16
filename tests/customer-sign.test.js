@@ -6,7 +6,7 @@ test('signature pad handles touch coordinates, ignores a second finger, clears i
  const html=fs.readFileSync(new URL('../customer-sign.html',import.meta.url),'utf8');
  const paths=[],context2d={fillRect(){},beginPath(){},moveTo(...p){paths.push(p)},lineTo(...p){paths.push(p)},stroke(){}};
  const elements={sig:{width:900,height:350,getContext:()=>context2d,getBoundingClientRect:()=>({left:10,top:20,width:360,height:140}),setPointerCapture(){}},clear:{},sign:{},name:{value:'Test Customer'},msg:{}};
- const ctx=vm.createContext({document:{getElementById:id=>elements[id]},canvas:null,ctx:null,drawing:false,hasInk:false,saving:false,activePointer:null});
+ const ctx=vm.createContext({document:{getElementById:id=>elements[id]},canvas:null,ctx:null,drawing:false,hasInk:false,saving:false,activePointer:null,baseReviewReady:true});
  const source=html.slice(html.indexOf('function setupCanvas()'),html.indexOf('async function load()'));
  vm.runInContext(source,ctx);vm.runInContext('setupCanvas()',ctx);
  const e=(id,x,y)=>({pointerId:id,clientX:x,clientY:y,preventDefault(){}});
