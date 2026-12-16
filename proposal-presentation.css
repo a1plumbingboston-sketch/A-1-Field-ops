@@ -110,6 +110,6 @@
 }
 @media print{
  .ap-print-proposal .cd-visual-grid:has(>.cd-visual:only-child){grid-template-columns:1fr}
- .ap-print-proposal .cd-visual:only-child img{width:100%;height:auto;max-height:425px;object-fit:contain}
+ .ap-print-proposal .cd-visual:only-child img{width:100%;height:auto;max-height:325px;object-fit:contain}
  .ap-print-proposal .cd-visual:only-child{break-inside:avoid}
 }
