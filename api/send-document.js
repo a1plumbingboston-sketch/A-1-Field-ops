@@ -1,9 +1,10 @@
+import {customerSigningUrl} from '../lib/customer-link.js';
 import {squareReady,squareLink} from '../lib/square.js';
 import {authorized,uuid,db,error} from '../lib/db.js';
 import {prepare,start,D} from '../lib/documents.js';
 import {buildPdf} from '../lib/document-pdf.js';
 import {sendMail,validateDelivery} from '../lib/mail.js';
-export default async function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({error:'POST only'});try{if(!await authorized(req))return res.status(401).json({error:'Authentication required'});const {kind,id}=req.body||{};if(!uuid(id)||!D.labels[kind])return res.status(400).json({error:'Invalid document'});if(req.body.action!=='link')validateDelivery((await prepare(kind,id)).customer.email);const record=kind==='receipt'?null:await start(kind,id),snapshot=record?.snapshot||await prepare(kind,id);const origin=process.env.FIELDOPS_PUBLIC_URL||'https://a-1-field-ops.vercel.app';const signingUrl=record?`${origin.replace(/\/$/,'')}/customer-sign.html?token=${encodeURIComponent(record.token)}`:null;
+export default async function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({error:'POST only'});try{if(!await authorized(req))return res.status(401).json({error:'Authentication required'});const {kind,id}=req.body||{};if(!uuid(id)||!D.labels[kind])return res.status(400).json({error:'Invalid document'});if(req.body.action!=='link')validateDelivery((await prepare(kind,id)).customer.email);const record=kind==='receipt'?null:await start(kind,id),snapshot=record?.snapshot||await prepare(kind,id);const signingUrl=record?customerSigningUrl(record.token):null;
  if(req.body.action==='link')return res.status(200).json({signing_url:signingUrl,signed:!!record?.signed_at});
  let paymentLink=null,paymentWarning;
  if(kind==='invoice'&&squareReady()&&Number(snapshot.doc.total)>Number(snapshot.doc.credit_amount||0)+snapshot.payments.filter(p=>['paid','completed','succeeded'].includes(p.status)).reduce((n,p)=>n+Number(p.amount),0)){try{paymentLink=await squareLink(id);}catch{paymentWarning='Invoice sent without an online payment link because Square is unavailable. Check the Square connection.';}}
